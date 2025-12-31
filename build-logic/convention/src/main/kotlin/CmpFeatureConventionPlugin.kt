@@ -13,7 +13,7 @@ class CmpFeatureConventionPlugin : Plugin<Project> {
 
             dependencies {
                 "commonMainImplementation"(project(":core:presentation"))
-                "commonMainImplementation"(project(":core:designsystem"))
+                "commonMainImplementation"(project(":core:design_system"))
 
                 "commonMainImplementation"(platform(libs.findLibrary("koin-bom").get()))
                 "androidMainImplementation"(platform(libs.findLibrary("koin-bom").get()))

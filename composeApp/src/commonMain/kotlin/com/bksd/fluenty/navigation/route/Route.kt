@@ -1,0 +1,35 @@
+package com.bksd.fluenty.navigation.route
+
+import androidx.navigation3.runtime.NavKey
+import kotlinx.serialization.Serializable
+
+/**
+ * Defines all navigation routes in the application.
+ * Routes are organized hierarchically for better structure.
+ */
+@Serializable
+sealed interface Route : NavKey {
+
+    /** Authentication flow routes (not yet implemented) */
+    @Serializable
+    data object Auth : Route {
+        @Serializable
+        data object Login : Route
+
+        @Serializable
+        data object Register : Route
+    }
+
+    /** Main app routes accessible after authentication */
+    @Serializable
+    data object Main : Route {
+        @Serializable
+        data object Home : Route
+
+        @Serializable
+        data object Journal : Route
+
+        @Serializable
+        data object Favorites : Route
+    }
+}

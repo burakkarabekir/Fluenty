@@ -25,10 +25,10 @@ class BuildKonfigConventionPlugin : Plugin<Project> {
                         FileInputStream(configFile).use { configProperties.load(it) }
                     }
 
-                    val apiKey = configProperties.getProperty("API_KEY")
-                        ?: throw IllegalStateException(
+                    val apiKey = configProperties.getProperty("API_KEY") ?: "-"
+                        /*?: throw IllegalStateException(
                             "Missing API_KEY property in config.properties"
-                        )
+                        )*/
                     buildConfigField(FieldSpec.Type.STRING, "API_KEY", apiKey)
                 }
             }
