@@ -1,29 +1,35 @@
 plugins {
     alias(libs.plugins.convention.cmp.application)
-    alias(libs.plugins.compose.hot.reload)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
     sourceSets {
         androidMain.dependencies {
-            implementation(compose.preview)
+            implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.androidx.splashscreen)
-            implementation(libs.koin.android)
+            implementation(libs.bundles.koin.android)
         }
         commonMain.dependencies {
-            implementation(libs.jetbrains.compose.navigation)
-            implementation(libs.bundles.koin.common)
-            implementation(libs.kotzilla.sdk.compose)
+            implementation(projects.core.data)
+            implementation(projects.core.domain)
+            implementation(projects.core.presentation)
+            implementation(projects.core.designSystem)
 
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
-            implementation(libs.jetbrains.compose.viewmodel)
-            implementation(libs.jetbrains.lifecycle.runtime.compose)
+            /*implementation(projects.feature.auth.domain)
+            implementation(projects.feature.auth.presentation)*/
+
+            implementation(libs.bundles.compose)
+
+            implementation(libs.bundles.lifecycle)
+            implementation(libs.bundles.navigation3)
+
+            implementation(libs.bundles.koin.compose)
+
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.jetbrains.kotlinx.collections.immutable)
+            implementation(libs.kotzilla.sdk.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

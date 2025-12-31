@@ -30,3 +30,7 @@ dependencyResolutionManagement {
 }
 
 include(":composeApp")
+include(":core:presentation")
+include(":core:domain")
+include(":core:design_system")
+include(":core:data")
