@@ -32,12 +32,9 @@ jetbrains-adaptive = "1.2.0"
 androidx-activity = "1.12.2"
 androidx-appcompat = "1.7.1"
 androidx-core = "1.17.0"
-androidx-lifecycle = "2.9.6"
+androidx-lifecycle-runtime-compose = "2.9.6"
+androidx-lifecycle = "2.10.0"
 androidx-splashscreen = "1.2.0"
-
-# ==================== AndroidX Navigation3 ====================
-androidx-nav3 = "1.0.0"
-androidx-nav3-lifecycle = "2.10.0"
 
 # ==================== Data & Storage ====================
 room = "2.8.4"
@@ -55,6 +52,7 @@ kotzilla = "1.4.2"
 kotlinx-serialization = "1.9.0"
 kotlinx-coroutines = "1.10.2"
 kotlinx-collections-immutable = "0.4.0"
+kotlinx-datetime = "0.7.1"
 
 # ==================== Permissions ====================
 moko-permissions = "0.20.1"
@@ -77,6 +75,10 @@ coil = "3.3.0"
 coil-network = "3.3.0"
 
 [libraries]
+androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "androidx-lifecycle" }
+
+koin-bom = { group = "io.insert-koin", name = "koin-bom", version.ref = "koin" }
+
 # ==================== Gradle Plugins ====================
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 android-tools-common = { group = "com.android.tools", name = "common", version.ref = "androidTools" }
@@ -109,7 +111,7 @@ jetbrains-compose-navigation = { module = "org.jetbrains.androidx.navigation:nav
 jetbrains-compose-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "jetbrains-lifecycle" }
 
 # ==================== JetBrains Lifecycle ====================
-jetbrains-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+jetbrains-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle-runtime-compose" }
 jetbrains-lifecycle-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "jetbrains-lifecycle" }
 jetbrains-lifecycle-viewmodel-savedstate = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate", version.ref = "jetbrains-lifecycle" }
 jetbrains-savedstate = { module = "org.jetbrains.androidx.savedstate:savedstate", version.ref = "jetbrains-savedstate" }
@@ -164,6 +166,7 @@ kotzilla-sdk-compose = { group = "io.kotzilla", name = "kotzilla-sdk-compose", v
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 jetbrains-kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections-immutable" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 
 # ==================== Moko Permissions ====================
 moko-permissions = { module = "dev.icerock.moko:permissions", version.ref = "moko-permissions" }
