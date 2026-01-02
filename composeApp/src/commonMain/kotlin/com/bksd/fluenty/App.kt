@@ -9,10 +9,10 @@ import com.bksd.fluenty.navigation.NavigationRoot
 @Composable
 @Preview
 fun App(
-    // isDarkTheme: Boolean = isSystemInDarkTheme(),
+     isDarkTheme: Boolean = isSystemInDarkTheme(),
 ) {
     FluentyTheme(
-        // darkTheme = isDarkTheme
+         darkTheme = isDarkTheme
     ) {
         NavigationRoot()
     }
