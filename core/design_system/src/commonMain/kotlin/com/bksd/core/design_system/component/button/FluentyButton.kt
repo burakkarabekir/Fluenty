@@ -25,7 +25,15 @@ import com.bksd.core.design_system.theme.disabledFill
 import com.bksd.core.design_system.theme.disabledOutline
 import com.bksd.core.design_system.theme.textDisabled
 import com.bksd.core.design_system.theme.textSecondary
-import com.bksd.core.design_system.component.button.model.FluentyButtonStyle
+
+
+enum class FluentyButtonStyle {
+    PRIMARY,
+    DESTRUCTIVE_PRIMARY,
+    SECONDARY,
+    DESTRUCTIVE_SECONDARY,
+    TEXT
+}
 
 @Composable
 fun FluentyButton(

@@ -1,4 +1,4 @@
-package com.bksd.core.design_system.component.button.model
+package com.bksd.core.design_system.component.button.fab
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable

@@ -24,7 +24,7 @@ fun FluentySurface(
     content: @Composable ColumnScope.() -> Unit
 ) {
     Surface(
-        color = MaterialTheme.colorScheme.background,
+        color = MaterialTheme.colorScheme.surface,
         modifier = modifier
     ) {
         Column(
@@ -36,12 +36,7 @@ fun FluentySurface(
             Surface(
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier
-                    .weight(1f)
                     .fillMaxSize(),
-                shape = RoundedCornerShape(
-                    topStart = 20.dp,
-                    topEnd = 20.dp
-                )
             ) {
                 Column(
                     modifier = Modifier

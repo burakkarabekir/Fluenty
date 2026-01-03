@@ -24,8 +24,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.bksd.core.design_system.component.button.model.BubbleFabColor
-import com.bksd.core.design_system.component.button.model.rememberBubbleFabColor
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.design_system.theme.primary95
 

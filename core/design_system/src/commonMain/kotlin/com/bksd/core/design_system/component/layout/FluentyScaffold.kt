@@ -38,12 +38,8 @@ fun FluentyScaffold(
 
             }
         }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            content()
-        }
+    ) { _ ->
+        content()
     }
 }
 
