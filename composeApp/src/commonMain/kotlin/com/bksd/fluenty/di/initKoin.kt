@@ -1,6 +1,7 @@
 package com.bksd.fluenty.di
 
 import com.bksd.core.data.di.coreDataModule
+import com.bksd.fluenty.home.di.homeModule
 import org.koin.core.context.startKoin
 import org.koin.dsl.KoinAppDeclaration
 
@@ -11,6 +12,7 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             appModule,
             coreDataModule,
             navigationModule,
+            homeModule
         )
     }
 }

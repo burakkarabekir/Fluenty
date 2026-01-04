@@ -1,0 +1,4 @@
+<resources>
+    <string name="home_greeting">Hi, </string>
+    <string name="tag_prefix">#</string>
+</resources>
