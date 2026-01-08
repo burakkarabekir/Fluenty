@@ -8,7 +8,7 @@ kotlin {
             dependencies {
                 implementation(libs.kotlin.stdlib)
                 implementation(libs.kotlinx.coroutines.core)
-
+                implementation(libs.bundles.koin.core.bundle)
                 implementation(projects.core.domain)
             }
         }

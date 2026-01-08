@@ -17,10 +17,13 @@ kotlin {
             implementation(projects.core.presentation)
             implementation(projects.core.designSystem)
 
+            implementation(projects.feature.speaking.domain)
+
             /*implementation(projects.feature.auth.domain)
             implementation(projects.feature.auth.presentation)*/
 
             implementation(libs.bundles.compose)
+            implementation(libs.coil.compose)
 
             implementation(libs.bundles.lifecycle)
             implementation(libs.bundles.navigation3)
