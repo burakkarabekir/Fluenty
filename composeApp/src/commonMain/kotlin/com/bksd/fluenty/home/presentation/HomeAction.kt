@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home
+package com.bksd.fluenty.home.presentation
 
 sealed interface HomeAction {
     data class OnDailyTopicClick(val dailyTopic: DailySpeakingTopic) : HomeAction

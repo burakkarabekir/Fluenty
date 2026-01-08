@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home
+package com.bksd.fluenty.home.presentation
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -16,8 +16,10 @@ import com.bksd.core.design_system.component.layout.FluentySurface
 import com.bksd.core.design_system.component.layout.FluentyTopBar
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.presentation.util.ObserveAsEvents
-import com.bksd.fluenty.home.component.DailyTopicCard
-import com.bksd.fluenty.home.component.GreetingHeader
+import com.bksd.fluenty.home.presentation.component.DailyTopicCard
+import com.bksd.fluenty.home.presentation.component.GreetingHeader
+import com.bksd.fluenty.home.presentation.component.recording.RecordingSection
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 

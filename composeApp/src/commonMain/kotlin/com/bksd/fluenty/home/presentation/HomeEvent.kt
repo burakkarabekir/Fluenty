@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home
+package com.bksd.fluenty.home.presentation
 
 sealed interface HomeEvent {
     data class ShowError(val message: String) : HomeEvent

@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.component
+package com.bksd.fluenty.home.presentation.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row

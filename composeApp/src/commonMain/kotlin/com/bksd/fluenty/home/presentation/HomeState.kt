@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home
+package com.bksd.fluenty.home.presentation
 
 import com.bksd.core.presentation.util.UiText
 import kotlinx.collections.immutable.ImmutableList
