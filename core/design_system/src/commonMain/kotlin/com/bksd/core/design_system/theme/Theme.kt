@@ -40,8 +40,8 @@ val DarkColorScheme = darkColorScheme(
     // Surface containers
     surfaceContainer = DarkSurfaceVariant,
     surfaceContainerHigh = DarkSurfaceElevated,
-    surfaceContainerHighest = DarkOutline,
-    surfaceContainerLow = DarkSurface,
+    surfaceContainerHighest = DarkOutline.copy(alpha = 0.3f),
+    surfaceContainerLow = DailyTopicCardBgDark,
     surfaceContainerLowest = DarkBackground,
 
     // Inverse colors
@@ -96,7 +96,7 @@ val LightColorScheme = lightColorScheme(
     // Surface containers
     surfaceContainer = LightSurfaceVariant,
     surfaceContainerHigh = LightSurfaceElevated,
-    surfaceContainerHighest = LightOutline.copy(alpha = 0.3f),
+    surfaceContainerHighest = DailyTopicCardBgLight,
     surfaceContainerLow = LightSurface,
     surfaceContainerLowest = Color.White,
 
@@ -164,6 +164,14 @@ val ColorScheme.disabledFill: Color
     get() = TextPrimary
 val ColorScheme.disabledOutline: Color
     get() = DisabledOutline
+
 val ColorScheme.destructiveSecondaryOutline: Color
     get() = DestructiveSecondaryOutline
 
+val ColorScheme.bgCardDaily: Brush
+    get() = Brush.verticalGradient(
+        listOf(
+            Primary60,
+            Primary10,
+        )
+    )

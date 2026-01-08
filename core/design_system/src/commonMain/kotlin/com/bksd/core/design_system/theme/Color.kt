@@ -16,7 +16,7 @@ val FluentyBlueLight = Color(0xFF8CB2FF)
 /* ---------- Dark Theme ---------- */
 
 val DarkBackground = Color(0xFF0D1117)
-val DarkSurface = Color(0xFF161B22)
+val DarkSurface = Color(0xFF112944)
 val DarkSurfaceVariant = Color(0xFF1F2633)
 val DarkSurfaceElevated = Color(0xFF232B3A)
 
@@ -31,7 +31,7 @@ val DarkIcon = Color(0xFFCBD5E1)
 /* ---------- Light Theme ---------- */
 
 val LightBackground = Color(0xFFF7F9FC)
-val LightSurface = Color(0xFFFFFFFF)
+val LightSurface = Color(0xFFF8F6F6)
 val LightSurfaceVariant = Color(0xFFF0F3F8)
 val LightSurfaceElevated = Color(0xFFE6EBF2)
 
@@ -85,3 +85,35 @@ val recordingPrimaryPressedLight = FluentyBlueDark
 val recordingHaloLight = FluentyBlue.copy(alpha = 0.12f)
 val recordingCoreLight = FluentyBlue.copy(alpha = 0.22f)
 
+var DailyTopicCardBgLight = Color(0xFFCE201F)
+var DailyTopicCardBgDark = Color(0xFFF0F3F8)
+
+
+val Stressed25 = Color(0xFFF9EFEF)
+val Stressed35 = Color(0xFFE9C5C5)
+val Stressed80 = Color(0xFFDE3A3A)
+val Stressed95 = Color(0xFF6B0303)
+
+val Sad25 = Color(0xFFEFF4F8)
+val Sad35 = Color(0xFFC5D8E9)
+val Sad80 = Color(0xFF3A8EDE)
+val Sad95 = Color(0xFF004585)
+
+val Neutral25 = Color(0xFFEEF7F3)
+val Neutral35 = Color(0xFFB9DDCB)
+val Neutral80 = Color(0xFF41B278)
+val Neutral95 = Color(0xFF0A5F33)
+
+val Peaceful25 = Color(0xFFF6F2F5)
+val Peaceful35 = Color(0xFFE1CEDB)
+val Peaceful80 = Color(0xFFBE3294)
+val Peaceful95 = Color(0xFF6C044D)
+
+val Excited25 = Color(0xFFF5F2EF)
+val Excited35 = Color(0xFFDDD2C8)
+val Excited80 = Color(0xFFDB6C0B)
+val Excited95 = Color(0xFF723602)
+
+val MoodPrimary25 = Color(0xFFEEF0FF)
+val MoodPrimary35 = Color(0xFFBAC6E9)
+val MoodPrimary80 = Color(0xFF00419C)
