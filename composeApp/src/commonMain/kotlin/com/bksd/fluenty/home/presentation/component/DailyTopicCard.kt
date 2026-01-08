@@ -42,7 +42,7 @@ fun DailyTopicCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(420.dp)
+            .height(360.dp)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(24.dp),
         border = BorderStroke(3.dp, MaterialTheme.colorScheme.primary),

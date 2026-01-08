@@ -22,6 +22,7 @@ import com.bksd.fluenty.home.presentation.component.recording.RecordingSection
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun HomeRoot() {
@@ -37,6 +38,10 @@ fun HomeRoot() {
             }
 
             is HomeEvent.NavigateToDailyTopic -> Unit
+
+            is HomeEvent.RecordingCompleted -> scope.launch {
+                snackbarHostState.showSnackbar("Recording saved!")
+            }
         }
     }
 
@@ -74,6 +79,23 @@ fun HomeScreen(
                     onClick = { onAction(HomeAction.OnDailyTopicClick(topic)) }
                 )
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Recording Section
+            RecordingSection(
+                recordingState = state.recordingState,
+                duration = state.recordingDurationSeconds.seconds,
+                amplitudes = state.audioWaveformData.toImmutableList(),
+                onRecordClick = {
+                    when (state.recordingState) {
+                        is RecordingState.Idle -> onAction(HomeAction.OnStartRecording)
+                        is RecordingState.Recording -> onAction(HomeAction.OnStopRecording)
+                        else -> Unit
+                    }
+                }
+            )
+
             Spacer(modifier = Modifier.height(24.dp))
 
         }

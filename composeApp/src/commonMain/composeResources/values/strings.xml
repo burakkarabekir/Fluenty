@@ -1,4 +1,17 @@
 <resources>
     <string name="home_greeting">Hi, </string>
     <string name="tag_prefix">#</string>
+    <string name="stressed">Stressed</string>
+    <string name="sad">Sad</string>
+    <string name="neutral">Neutral</string>
+    <string name="peaceful">Peaceful</string>
+    <string name="excited">Excited</string>
+    <string name="all_moods">All Moods</string>
+    <string name="all_topics">All Topics</string>
+
+    <!-- Recording Status Messages -->
+    <string name="recording_idle_prompt">Tap to share your thoughts…</string>
+    <string name="recording_in_progress">Recording %1$s</string>
+    <string name="recording_processing">Saving your entry…</string>
+    <string name="recording_completed">Entry saved to journal</string>
 </resources>

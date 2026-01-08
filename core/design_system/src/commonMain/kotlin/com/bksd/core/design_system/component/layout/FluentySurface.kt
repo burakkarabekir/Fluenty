@@ -41,7 +41,7 @@ fun FluentySurface(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 16.dp)
+                        .padding(16.dp)
                         .verticalScroll(rememberScrollState())
                 ) {
                     content()

@@ -1,5 +1,6 @@
 package com.bksd.fluenty.home.presentation
 
+import androidx.compose.runtime.Immutable
 import com.bksd.core.presentation.util.UiText
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -23,6 +24,7 @@ data class DailySpeakingTopic(
     val tags: ImmutableList<String> = listOf("travel", "past_tense", "adjectives").toImmutableList(), // ["#travel", "#past_tense", "#adjectives"]
 )
 
+@Immutable
 sealed interface RecordingState {
     data object Idle : RecordingState
     data object Recording : RecordingState
