@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -32,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.theme.DarkSurface
 import com.bksd.core.design_system.theme.FluentyTheme
-import com.bksd.fluenty.home.presentation.RecordingState
+import com.bksd.fluenty.home.presentation.RecordingUiModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlin.math.PI
@@ -53,7 +52,7 @@ private object RecordingSectionDefaults {
  * Recording section that displays the audio waveform visualizer,
  * record button, and recording status/instructions.
  *
- * @param recordingState Current state of recording
+ * @param recordingUiModel Current state of recording
  * @param duration Current recording duration
  * @param amplitudes List of amplitude values for waveform visualization (0f to 1f)
  * @param onRecordClick Callback when record button is clicked
@@ -61,19 +60,19 @@ private object RecordingSectionDefaults {
  */
 @Composable
 fun RecordingSection(
-    recordingState: RecordingState,
+    recordingUiModel: RecordingUiModel,
     duration: Duration,
     amplitudes: ImmutableList<Float>,
     onRecordClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isRecording = recordingState is RecordingState.Recording
+    val isRecording = recordingUiModel is RecordingUiModel.Recording
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(RecordingSectionDefaults.containerShape)
-            .background(DarkSurface)
+            .background(MaterialTheme.colorScheme.surface)
             .border(
                 width = 2.dp,
                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
@@ -105,7 +104,7 @@ fun RecordingSection(
 
         // Status Text
         RecordingStatusText(
-            recordingState = recordingState,
+            recordingUiModel = recordingUiModel,
             duration = duration
         )
     }
@@ -223,10 +222,10 @@ private fun DrawScope.drawIdleWaveform(
 
 @Preview
 @Composable
-private fun RecordingSectionIdlePreview() {
-    FluentyTheme(darkTheme = true) {
+private fun RecordingSectionLightIdlePreview() {
+    FluentyTheme(darkTheme = false) {
         RecordingSection(
-            recordingState = RecordingState.Idle,
+            recordingUiModel = RecordingUiModel.Idle,
             duration = 0.seconds,
             amplitudes = persistentListOf(),
             onRecordClick = {}
@@ -236,10 +235,57 @@ private fun RecordingSectionIdlePreview() {
 
 @Preview
 @Composable
-private fun RecordingSectionRecordingPreview() {
+private fun RecordingSectionLightRecordingPreview() {
+    FluentyTheme(darkTheme = false) {
+        RecordingSection(
+            recordingUiModel = RecordingUiModel.Recording(
+                durationSeconds = 15,
+                amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),
+            ),
+            duration = 15.seconds,
+            amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),
+            onRecordClick = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun RecordingSectionLightCompletePreview() {
+    FluentyTheme(darkTheme = false) {
+        RecordingSection(
+            recordingUiModel = RecordingUiModel.Completed(
+                audioFilePath = "/path/to/audio.mp3"
+            ),
+            duration = 15.seconds,
+            amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),
+            onRecordClick = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun RecordingSectionDarkIdlePreview() {
     FluentyTheme(darkTheme = true) {
         RecordingSection(
-            recordingState = RecordingState.Recording,
+            recordingUiModel = RecordingUiModel.Idle,
+            duration = 0.seconds,
+            amplitudes = persistentListOf(),
+            onRecordClick = {}
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun RecordingSectionDarkRecordingPreview() {
+    FluentyTheme(darkTheme = true) {
+        RecordingSection(
+            recordingUiModel = RecordingUiModel.Recording(
+                durationSeconds = 15,
+                amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),
+            ),
             duration = 15.seconds,
             amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),
             onRecordClick = {}

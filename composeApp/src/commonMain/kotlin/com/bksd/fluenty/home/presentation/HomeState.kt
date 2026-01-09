@@ -3,16 +3,17 @@ package com.bksd.fluenty.home.presentation
 import androidx.compose.runtime.Immutable
 import com.bksd.core.presentation.util.UiText
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 data class HomeState(
     val isLoading: Boolean = false,
     val error: UiText? = null,
-    val username: String = "",
+    val username: String = "Burak",
     val dailyTopic: DailySpeakingTopic? = DailySpeakingTopic(),
-    val recordingState: RecordingState = RecordingState.Idle,
-    val recordingDurationSeconds: Int = 0,
-    val audioWaveformData: List<Float> = emptyList(),
+    val recordingUi: RecordingUiModel = RecordingUiModel.Idle,
 )
 
 data class DailySpeakingTopic(
@@ -25,9 +26,14 @@ data class DailySpeakingTopic(
 )
 
 @Immutable
-sealed interface RecordingState {
-    data object Idle : RecordingState
-    data object Recording : RecordingState
-    data object Processing : RecordingState
-    data class Completed(val audioFilePath: String) : RecordingState
+sealed interface RecordingUiModel {
+    data object Idle : RecordingUiModel
+    data class Recording(
+        private val durationSeconds: Int = 0,
+        val amplitudes: ImmutableList<Float> = persistentListOf(),
+    ) : RecordingUiModel {
+        val duration: Duration get() = durationSeconds.seconds
+    }
+    data object Processing : RecordingUiModel
+    data class Completed(val audioFilePath: String) : RecordingUiModel
 }

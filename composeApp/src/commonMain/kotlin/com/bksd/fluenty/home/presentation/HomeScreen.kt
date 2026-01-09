@@ -18,6 +18,7 @@ import com.bksd.core.design_system.component.layout.FluentySurface
 import com.bksd.core.design_system.component.layout.FluentyTopBar
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.presentation.permission.Permission
+import com.bksd.core.presentation.permission.PermissionController
 import com.bksd.core.presentation.permission.PermissionState
 import com.bksd.core.presentation.permission.rememberPermissionController
 import com.bksd.core.presentation.util.ObserveAsEvents
@@ -28,6 +29,7 @@ import com.bksd.fluenty.home.presentation.component.recording.RecordingSection
 import fluenty.composeapp.generated.resources.Res
 import fluenty.composeapp.generated.resources.microphone_permission_denied
 import fluenty.composeapp.generated.resources.permission_open_settings
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
@@ -48,56 +50,17 @@ fun HomeRoot() {
             }
 
             is HomeEvent.NavigateToDailyTopic -> Unit
-
             is HomeEvent.RecordingCompleted -> scope.launch {
                 snackbarHostState.showSnackbar("Recording saved!")
             }
 
             HomeEvent.RequestAudioPermission -> {
                 scope.launch {
-                    val currentState = permissionController.checkPermission(Permission.RECORD_AUDIO)
-
-                    when (currentState) {
-                        PermissionState.GRANTED -> {
-                            viewModel.onAction(HomeAction.OnAudioPermissionGranted)
-                        }
-                        PermissionState.PERMANENTLY_DENIED -> {
-                            showPermissionSnackbar(
-                                snackbarHostState = snackbarHostState,
-                                message = UiText.Resource(Res.string.microphone_permission_denied).asStringAsync(),
-                                actionLabel = UiText.Resource(Res.string.permission_open_settings).asStringAsync(),
-                                onActionClick = { permissionController.openAppSettings() }
-                            )
-                        }
-                        else -> {
-                            // Request permission for NOT_DETERMINED or DENIED states
-                            when (permissionController.requestPermission(Permission.RECORD_AUDIO)) {
-                                PermissionState.GRANTED -> {
-                                    viewModel.onAction(HomeAction.OnAudioPermissionGranted)
-                                }
-                                PermissionState.PERMANENTLY_DENIED -> {
-                                    showPermissionSnackbar(
-                                        snackbarHostState = snackbarHostState,
-                                        message = UiText.Resource(Res.string.microphone_permission_denied).asStringAsync(),
-                                        actionLabel = UiText.Resource(Res.string.permission_open_settings).asStringAsync(),
-                                        onActionClick = { permissionController.openAppSettings() }
-                                    )
-                                }
-                                PermissionState.DENIED -> {
-                                    showPermissionSnackbar(
-                                        snackbarHostState = snackbarHostState,
-                                        message = UiText.Resource(Res.string.microphone_permission_denied).asStringAsync(),
-                                        actionLabel = UiText.Resource(Res.string.permission_open_settings).asStringAsync(),
-                                        onActionClick = { permissionController.openAppSettings() }
-                                    )
-                                }
-                                PermissionState.NOT_DETERMINED -> {
-                                    // Request permission again - dialog will show
-                                    viewModel.onAction(HomeAction.OnRecordClick)
-                                }
-                            }
-                        }
-                    }
+                    handleAudioPermission(
+                        permissionController = permissionController,
+                        snackbarHostState = snackbarHostState,
+                        onGranted = { viewModel.onAction(HomeAction.OnAudioPermissionGranted) }
+                    )
                 }
             }
         }
@@ -125,7 +88,7 @@ fun HomeScreen(
                     showDivider = false,
                     titleContent = {
                         GreetingHeader(
-                            username = "Burak"
+                            username = state.username
                         )
                     }
                 )
@@ -141,34 +104,63 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             // Recording Section
+            val recordingState = state.recordingUi
+            val (duration, amplitudes) = when (recordingState) {
+                is RecordingUiModel.Recording -> {
+                    recordingState.duration to recordingState.amplitudes.toImmutableList()
+                }
+
+                else -> 0.seconds to persistentListOf()
+            }
             RecordingSection(
-                recordingState = state.recordingState,
-                duration = state.recordingDurationSeconds.seconds,
-                amplitudes = state.audioWaveformData.toImmutableList(),
+                recordingUiModel = recordingState,
+                duration = duration,
+                amplitudes = amplitudes,
                 onRecordClick = {
-                    when (state.recordingState) {
-                        is RecordingState.Idle -> onAction(HomeAction.OnRecordClick)
-                        is RecordingState.Recording -> onAction(HomeAction.OnStopRecording)
+                    when (recordingState) {
+                        is RecordingUiModel.Idle -> onAction(HomeAction.OnRecordClick)
+                        is RecordingUiModel.Recording -> onAction(HomeAction.OnStopRecording)
                         else -> Unit
                     }
                 }
             )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
         }
+    }
+}
+
+private suspend fun handleAudioPermission(
+    permissionController: PermissionController,
+    snackbarHostState: SnackbarHostState,
+    onGranted: () -> Unit
+) {
+    val currentState = permissionController.checkPermission(Permission.RECORD_AUDIO)
+
+    val finalState = when (currentState) {
+        PermissionState.GRANTED, PermissionState.PERMANENTLY_DENIED -> currentState
+        else -> permissionController.requestPermission(Permission.RECORD_AUDIO)
+    }
+
+    when (finalState) {
+        PermissionState.GRANTED -> onGranted()
+        PermissionState.DENIED,
+        PermissionState.PERMANENTLY_DENIED -> {
+            showPermissionSnackbar(
+                snackbarHostState = snackbarHostState,
+                onActionClick = { permissionController.openAppSettings() }
+            )
+        }
+
+        PermissionState.NOT_DETERMINED -> Unit // Should not happen after request
     }
 }
 
 private suspend fun showPermissionSnackbar(
     snackbarHostState: SnackbarHostState,
-    message: String,
-    actionLabel: String,
     onActionClick: () -> Unit
 ) {
     val result = snackbarHostState.showSnackbar(
-        message = message,
-        actionLabel = actionLabel,
+        message = UiText.Resource(Res.string.microphone_permission_denied).asStringAsync(),
+        actionLabel = UiText.Resource(Res.string.permission_open_settings).asStringAsync(),
         duration = SnackbarDuration.Short
     )
     if (result == SnackbarResult.ActionPerformed) {
