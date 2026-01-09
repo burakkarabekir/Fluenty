@@ -2,8 +2,8 @@ package com.bksd.fluenty.home.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bksd.fluenty.home.presentation.HomeEvent.NavigateToDailyTopic
 import com.bksd.speaking.domain.AudioRecorder
-import com.bksd.speaking.domain.RecordingState as DomainRecordingState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import com.bksd.speaking.domain.RecordingState as DomainRecordingState
 
 class HomeViewModel(
     private val audioRecorder: AudioRecorder
@@ -29,10 +30,9 @@ class HomeViewModel(
     val state = _state
         .onStart {
             if (!hasLoadedInitialData) {
-                /** Load initial data here **/
+                observeRecordingState()
                 hasLoadedInitialData = true
             }
-            observeRecordingState()
         }
         .stateIn(
             scope = viewModelScope,
@@ -60,7 +60,7 @@ class HomeViewModel(
     fun onAction(action: HomeAction) {
         when (action) {
             is HomeAction.OnDailyTopicClick -> viewModelScope.launch {
-                eventChannel.send(HomeEvent.NavigateToDailyTopic(action.dailyTopic))
+                eventChannel.send(NavigateToDailyTopic(action.dailyTopic))
             }
             is HomeAction.OnRecordingProgress -> {
                 _state.update {
@@ -70,10 +70,15 @@ class HomeViewModel(
                     )
                 }
             }
-            HomeAction.OnStartRecording -> startRecording()
+            HomeAction.OnRecordClick -> requestAudioPermission()
+            HomeAction.OnAudioPermissionGranted -> startRecording()
             HomeAction.OnStopRecording -> stopRecording()
             HomeAction.OnCancelRecording -> cancelRecording()
         }
+    }
+
+    private fun requestAudioPermission() = viewModelScope.launch {
+        eventChannel.send(HomeEvent.RequestAudioPermission)
     }
 
     private fun startRecording() {
