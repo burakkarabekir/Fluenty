@@ -1,4 +1,4 @@
-package com.bksd.fluenty.screens.home.presentation.model
+package com.bksd.fluenty.screens.home.model
 
 import androidx.compose.ui.graphics.Color
 import com.bksd.core.design_system.theme.Excited25

@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import com.bksd.fluenty.screens.home.presentation.HomeRoot
 import com.bksd.fluenty.navigation.route.Route
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
@@ -59,7 +58,7 @@ fun NavigationRoot(
             entries = navigationState.toEntries(
                 entryProvider {
                     entry<Route.Main.Home> {
-                        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeRoot()
+                        HomeRoot()
                     }
 
                     entry<Route.Main.Journal> {

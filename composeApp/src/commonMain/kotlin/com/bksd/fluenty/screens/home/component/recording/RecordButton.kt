@@ -1,4 +1,4 @@
-package com.bksd.fluenty.screens.home.presentation.component.recording
+package com.bksd.fluenty.screens.home.component.recording
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
@@ -29,8 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.theme.ErrorRed
-import com.bksd.fluenty.screens.home.presentation.component.recording.RecordButtonDefaults.recordButtonIconSize
-import com.bksd.fluenty.screens.home.presentation.component.recording.RecordButtonDefaults.recordButtonSize
 import fluenty.composeapp.generated.resources.Res
 import fluenty.composeapp.generated.resources.ic_mic
 import org.jetbrains.compose.resources.vectorResource
@@ -85,7 +83,7 @@ internal fun RecordButton(
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .size(recordButtonSize)
+            .size(RecordButtonDefaults.recordButtonSize)
             .scale(scale)
             .then(
                 if (isRecording) {
@@ -102,8 +100,8 @@ internal fun RecordButton(
     ) {
         Box(
             contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(recordButtonSize)
+            modifier = Modifier.Companion
+                .size(RecordButtonDefaults.recordButtonSize)
                 .clip(CircleShape)
                 .background(buttonColor)
                 .clickable(
@@ -116,7 +114,7 @@ internal fun RecordButton(
                 imageVector = vectorResource(Res.drawable.ic_mic),
                 contentDescription = if (isRecording) "Stop recording" else "Start recording",
                 tint = Color.White,
-                modifier = Modifier.size(recordButtonIconSize)
+                modifier = Modifier.Companion.size(RecordButtonDefaults.recordButtonIconSize)
             )
         }
     }
@@ -125,7 +123,7 @@ internal fun RecordButton(
 @Preview
 @Composable
 fun RecordButtonPreview() {
-    _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordButton(
+    RecordButton(
         isRecording = false,
         onClick = {}
     )
@@ -134,7 +132,7 @@ fun RecordButtonPreview() {
 @Preview
 @Composable
 fun RecordButtonRecordingPreview() {
-    _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordButton(
+    RecordButton(
         isRecording = true,
         onClick = {}
     )

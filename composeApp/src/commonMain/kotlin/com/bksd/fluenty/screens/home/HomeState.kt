@@ -1,4 +1,4 @@
-package com.bksd.fluenty.screens.home.presentation
+package com.bksd.fluenty.screens.home
 
 import androidx.compose.runtime.Immutable
 import com.bksd.core.presentation.util.UiText
@@ -12,8 +12,8 @@ data class HomeState(
     val isLoading: Boolean = false,
     val error: UiText? = null,
     val username: String = "Burak",
-    val dailyTopic: com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic? = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic(),
-    val recordingUi: com.bksd.fluenty.screens.home.presentation.RecordingUiModel = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Idle,
+    val dailyTopic: DailySpeakingTopic? = DailySpeakingTopic(),
+    val recordingUi: RecordingUiModel = RecordingUiModel.Idle,
 )
 
 data class DailySpeakingTopic(

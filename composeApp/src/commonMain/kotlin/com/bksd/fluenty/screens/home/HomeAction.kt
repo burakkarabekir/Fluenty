@@ -1,7 +1,7 @@
-package com.bksd.fluenty.screens.home.presentation
+package com.bksd.fluenty.screens.home
 
 sealed interface HomeAction {
-    data class OnDailyTopicClick(val dailyTopic: com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic) : HomeAction
+    data class OnDailyTopicClick(val dailyTopic: DailySpeakingTopic) : HomeAction
 
     data object OnRecordClick : HomeAction
     data object OnAudioPermissionGranted : HomeAction

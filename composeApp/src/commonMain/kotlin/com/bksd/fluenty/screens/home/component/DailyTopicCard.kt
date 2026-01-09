@@ -1,4 +1,4 @@
-package com.bksd.fluenty.screens.home.presentation.component
+package com.bksd.fluenty.screens.home.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -32,11 +32,12 @@ import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.design_system.theme.bgCardDaily
 import com.bksd.core.design_system.theme.primary90
 import com.bksd.core.design_system.theme.primary95
+import com.bksd.fluenty.screens.home.DailySpeakingTopic
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun DailyTopicCard(
-    topic: com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic,
+    topic: DailySpeakingTopic,
     onClick: () -> Unit
 ) {
     Card(
@@ -130,8 +131,8 @@ fun DailyTopicCard(
 @Composable
 private fun DailyChallengeCardLightPreview() {
     FluentyTheme {
-        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.DailyTopicCard(
-            topic = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic(
+        DailyTopicCard(
+            topic = DailySpeakingTopic(
                 id = "1",
                 title = "City Travel",
                 subtitle = "Daily Topic",
@@ -147,8 +148,8 @@ private fun DailyChallengeCardLightPreview() {
 @Composable
 private fun DailyChallengeCardDarkPreview() {
     FluentyTheme(darkTheme = true) {
-        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.DailyTopicCard(
-            topic = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic(
+        DailyTopicCard(
+            topic = DailySpeakingTopic(
                 id = "1",
                 title = "City Travel",
                 subtitle = "Daily Topic",
