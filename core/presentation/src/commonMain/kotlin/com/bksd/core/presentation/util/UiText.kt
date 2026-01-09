@@ -6,7 +6,7 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 sealed interface UiText {
-    data class DynamicString(val value: String): UiText
+    data class Dynamic(val value: String): UiText
     class Resource(
         val id: StringResource,
         val args: Array<Any> = arrayOf()
@@ -15,7 +15,7 @@ sealed interface UiText {
     @Composable
     fun asString(): String {
         return when(this) {
-            is DynamicString -> value
+            is Dynamic -> value
             is Resource -> stringResource(
                 resource = id,
                 *args
@@ -25,7 +25,7 @@ sealed interface UiText {
 
     suspend fun asStringAsync(): String {
         return when(this) {
-            is DynamicString -> value
+            is Dynamic -> value
             is Resource -> getString(
                 resource = id,
                 *args

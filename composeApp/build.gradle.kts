@@ -29,6 +29,7 @@ kotlin {
             implementation(libs.bundles.navigation3)
 
             implementation(libs.bundles.koin.compose)
+            implementation(libs.kotlinx.datetime)
 
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.jetbrains.kotlinx.collections.immutable)

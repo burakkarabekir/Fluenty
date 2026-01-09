@@ -29,7 +29,7 @@ fun HashtagChip(
 ) {
     Surface(
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = modifier
     ) {
         Row(

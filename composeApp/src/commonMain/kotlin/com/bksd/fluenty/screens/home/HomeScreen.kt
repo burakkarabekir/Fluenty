@@ -74,7 +74,7 @@ fun HomeRoot() {
 }
 
 @Composable
-fun HomeScreen(
+private fun HomeScreen(
     state: HomeState,
     onAction: (HomeAction) -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -83,6 +83,7 @@ fun HomeScreen(
         snackbarHostState = snackbarHostState
     ) {
         FluentySurface(
+            enableScrolling = true,
             header = {
                 FluentyTopBar(
                     showDivider = false,

@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.bksd.fluenty.navigation.route.Route
+import com.bksd.fluenty.screens.home.HomeRoot
+import com.bksd.fluenty.screens.journal.JournalRoot
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
@@ -62,7 +64,7 @@ fun NavigationRoot(
                     }
 
                     entry<Route.Main.Journal> {
-                        JournalScreen()
+                        JournalRoot()
                     }
 
                     entry<Route.Main.Favorites> {
