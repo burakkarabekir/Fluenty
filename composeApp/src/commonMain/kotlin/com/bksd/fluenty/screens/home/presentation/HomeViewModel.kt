@@ -1,10 +1,10 @@
-package com.bksd.fluenty.home.presentation
+package com.bksd.fluenty.screens.home.presentation
 
 import androidx.lifecycle.viewModelScope
 import com.bksd.core.presentation.util.BaseViewModel
 import com.bksd.core.presentation.util.UiText
-import com.bksd.fluenty.home.presentation.HomeEvent.NavigateToDailyTopic
-import com.bksd.fluenty.home.presentation.mapper.toUiState
+import com.bksd.fluenty.screens.home.presentation.HomeEvent.NavigateToDailyTopic
+import com.bksd.fluenty.screens.home.presentation.mapper.toUiState
 import com.bksd.speaking.domain.AudioRecorder
 import fluenty.composeapp.generated.resources.Res
 import fluenty.composeapp.generated.resources.error_couldnt_save_file
@@ -17,11 +17,11 @@ import kotlinx.coroutines.flow.update
 
 class HomeViewModel(
     private val audioRecorder: AudioRecorder
-) : BaseViewModel<HomeAction, HomeEvent>() {
+) : BaseViewModel<com.bksd.fluenty.screens.home.presentation.HomeAction, com.bksd.fluenty.screens.home.presentation.HomeEvent>() {
 
     private var hasLoadedInitialData = false
 
-    private val _state = MutableStateFlow(HomeState())
+    private val _state = MutableStateFlow(_root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeState())
     val state = _state
         .onStart {
             if (!hasLoadedInitialData) {
@@ -32,7 +32,7 @@ class HomeViewModel(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000L),
-            initialValue = HomeState()
+            initialValue = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeState()
         )
 
     private fun observeRecordingState() = launch {
@@ -41,13 +41,14 @@ class HomeViewModel(
             }
     }
 
-    override fun onAction(action: HomeAction) {
+    override fun onAction(action: com.bksd.fluenty.screens.home.presentation.HomeAction) {
         when (action) {
-            is HomeAction.OnDailyTopicClick -> sendEvent(NavigateToDailyTopic(action.dailyTopic))
-            HomeAction.OnRecordClick -> sendEvent(HomeEvent.RequestAudioPermission)
-            HomeAction.OnAudioPermissionGranted -> startRecording()
-            HomeAction.OnStopRecording -> stopRecording()
-            HomeAction.OnCancelRecording -> audioRecorder.cancel()
+            is com.bksd.fluenty.screens.home.presentation.HomeAction.OnDailyTopicClick -> sendEvent(NavigateToDailyTopic(action.dailyTopic))
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnRecordClick -> sendEvent(
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeEvent.RequestAudioPermission)
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnAudioPermissionGranted -> startRecording()
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnStopRecording -> stopRecording()
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnCancelRecording -> audioRecorder.cancel()
         }
     }
 
@@ -55,7 +56,7 @@ class HomeViewModel(
             audioRecorder.start()
                 .onFailure { error ->
                     sendEvent(
-                        HomeEvent.ShowError(
+                        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeEvent.ShowError(
                             error.message
                                 ?: UiText.Resource(Res.string.error_couldnt_save_file)
                                     .asStringAsync()
@@ -67,7 +68,7 @@ class HomeViewModel(
     private fun stopRecording() = launch {
         _state.update {
             it.copy(
-                recordingUi = RecordingUiModel.Processing
+                recordingUi = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Processing
             )
         }
 
@@ -75,15 +76,15 @@ class HomeViewModel(
             .onSuccess { recording ->
                 _state.update {
                     it.copy(
-                        recordingUi = RecordingUiModel.Completed(recording.filePath)
+                        recordingUi = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Completed(recording.filePath)
                     )
                 }
-                sendEvent(HomeEvent.RecordingCompleted(recording.filePath))
+                sendEvent(_root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeEvent.RecordingCompleted(recording.filePath))
             }
             .onFailure { error ->
-                _state.update { it.copy(recordingUi = RecordingUiModel.Idle) }
+                _state.update { it.copy(recordingUi = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Idle) }
                 sendEvent(
-                    HomeEvent.ShowError(
+                    _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeEvent.ShowError(
                         error.message
                             ?: UiText.Resource(Res.string.error_recording_stop).asStringAsync()
                     )

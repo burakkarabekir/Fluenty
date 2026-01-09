@@ -1,9 +1,9 @@
-package com.bksd.fluenty.home.presentation.mapper
+package com.bksd.fluenty.screens.home.presentation.mapper
 
-import com.bksd.fluenty.home.presentation.RecordingUiModel
+import com.bksd.fluenty.screens.home.presentation.RecordingUiModel
 import com.bksd.speaking.domain.RecordingState
 
-fun RecordingState.toUiState(): RecordingUiModel = when (this) {
+fun RecordingState.toUiState(): com.bksd.fluenty.screens.home.presentation.RecordingUiModel = when (this) {
     is RecordingState.Idle -> RecordingUiModel.Idle
     is RecordingState.Recording -> RecordingUiModel.Recording(
         durationSeconds = data.durationSeconds,

@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component
+package com.bksd.fluenty.screens.home.presentation.component
 
 import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
@@ -51,7 +51,7 @@ fun GreetingHeader(
 @Composable
 private fun GreetingHeaderPreview() {
     FluentyTheme {
-        GreetingHeader(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.GreetingHeader(
             username = "Burak",
         )
     }
@@ -60,7 +60,7 @@ private fun GreetingHeaderPreview() {
 @Composable
 private fun GreetingHeaderDarkPreview() {
     FluentyTheme(darkTheme = true) {
-        GreetingHeader(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.GreetingHeader(
             username = "Burak",
         )
     }

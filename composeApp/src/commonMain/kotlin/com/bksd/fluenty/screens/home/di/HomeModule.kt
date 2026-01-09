@@ -1,6 +1,6 @@
-package com.bksd.fluenty.home.di
+package com.bksd.fluenty.screens.home.di
 
-import com.bksd.fluenty.home.presentation.HomeViewModel
+import com.bksd.fluenty.screens.home.presentation.HomeViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 

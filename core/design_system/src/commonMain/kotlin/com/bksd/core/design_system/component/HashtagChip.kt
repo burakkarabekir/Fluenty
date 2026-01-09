@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component
+package com.bksd.core.design_system.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -17,8 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.theme.FluentyTheme
-import fluenty.composeapp.generated.resources.Res
-import fluenty.composeapp.generated.resources.tag_prefix
+import fluenty.core.design_system.generated.resources.Res
+import fluenty.core.design_system.generated.resources.tag_prefix
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

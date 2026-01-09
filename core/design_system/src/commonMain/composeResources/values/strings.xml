@@ -47,6 +47,7 @@
     <string name="yesterday">Yesterday</string>
     <string name="record_new_entry">Record new entry</string>
     <string name="confused_and_happy_mood_faces">Confused and happy mood faces</string>
+    <string name="tag_prefix">#</string>
 
     <string name="widget_description">Create a new journal entry</string>
     <string name="title_entries">Your Fluenty</string>

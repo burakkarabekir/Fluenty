@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component
+package com.bksd.fluenty.screens.home.presentation.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -26,17 +26,17 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.bksd.core.design_system.component.HashtagChip
 import com.bksd.core.design_system.component.divider.FluentyDivider
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.design_system.theme.bgCardDaily
 import com.bksd.core.design_system.theme.primary90
 import com.bksd.core.design_system.theme.primary95
-import com.bksd.fluenty.home.presentation.DailySpeakingTopic
 import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 fun DailyTopicCard(
-    topic: DailySpeakingTopic,
+    topic: com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic,
     onClick: () -> Unit
 ) {
     Card(
@@ -115,7 +115,9 @@ fun DailyTopicCard(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         topic.tags.forEach { tag ->
-                            HashtagChip(text = tag)
+                            HashtagChip(
+                                text = tag
+                            )
                         }
                     }
                 }
@@ -128,8 +130,8 @@ fun DailyTopicCard(
 @Composable
 private fun DailyChallengeCardLightPreview() {
     FluentyTheme {
-        DailyTopicCard(
-            topic = DailySpeakingTopic(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.DailyTopicCard(
+            topic = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic(
                 id = "1",
                 title = "City Travel",
                 subtitle = "Daily Topic",
@@ -145,8 +147,8 @@ private fun DailyChallengeCardLightPreview() {
 @Composable
 private fun DailyChallengeCardDarkPreview() {
     FluentyTheme(darkTheme = true) {
-        DailyTopicCard(
-            topic = DailySpeakingTopic(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.DailyTopicCard(
+            topic = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.DailySpeakingTopic(
                 id = "1",
                 title = "City Travel",
                 subtitle = "Daily Topic",

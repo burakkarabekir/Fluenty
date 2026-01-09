@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component.recording
+package com.bksd.fluenty.screens.home.presentation.component.recording
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
@@ -29,8 +29,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.theme.ErrorRed
-import com.bksd.fluenty.home.presentation.component.recording.RecordButtonDefaults.recordButtonIconSize
-import com.bksd.fluenty.home.presentation.component.recording.RecordButtonDefaults.recordButtonSize
+import com.bksd.fluenty.screens.home.presentation.component.recording.RecordButtonDefaults.recordButtonIconSize
+import com.bksd.fluenty.screens.home.presentation.component.recording.RecordButtonDefaults.recordButtonSize
 import fluenty.composeapp.generated.resources.Res
 import fluenty.composeapp.generated.resources.ic_mic
 import org.jetbrains.compose.resources.vectorResource
@@ -125,7 +125,7 @@ internal fun RecordButton(
 @Preview
 @Composable
 fun RecordButtonPreview() {
-    RecordButton(
+    _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordButton(
         isRecording = false,
         onClick = {}
     )
@@ -134,7 +134,7 @@ fun RecordButtonPreview() {
 @Preview
 @Composable
 fun RecordButtonRecordingPreview() {
-    RecordButton(
+    _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordButton(
         isRecording = true,
         onClick = {}
     )

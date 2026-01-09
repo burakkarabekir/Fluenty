@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.model
+package com.bksd.fluenty.screens.home.presentation.model
 
 data class TrackSizeInfo(
     val trackWidth: Float,

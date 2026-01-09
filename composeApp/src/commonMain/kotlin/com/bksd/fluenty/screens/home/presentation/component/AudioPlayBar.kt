@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component
+package com.bksd.fluenty.screens.home.presentation.component
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +19,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.theme.FluentyTheme
-import com.bksd.fluenty.home.presentation.model.MoodUi
+import com.bksd.fluenty.screens.home.presentation.component.calculateBarPositions
+import com.bksd.fluenty.screens.home.presentation.component.drawAmplitudeBars
+import com.bksd.fluenty.screens.home.presentation.component.drawProgressOverlay
+import com.bksd.fluenty.screens.home.presentation.model.MoodUi
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlin.random.Random
@@ -67,13 +70,13 @@ private fun DrawScope.calculateBarPositions(
     powerRatios: List<Float>,
     amplitudeBarWidth: Float,
     amplitudeBarSpacing: Float,
-): List<BarData> {
+): List<com.bksd.fluenty.screens.home.presentation.component.BarData> {
     return powerRatios.mapIndexed { index, ratio ->
         val height = ratio * size.height
         val xOffset = index * (amplitudeBarWidth + amplitudeBarSpacing)
         val yOffset = center.y - height / 2f
 
-        BarData(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.BarData(
             topLeft = Offset(xOffset, yOffset),
             size = Size(amplitudeBarWidth, height)
         )
@@ -81,14 +84,14 @@ private fun DrawScope.calculateBarPositions(
 }
 
 private fun DrawScope.drawAmplitudeBars(
-    barData: List<BarData>,
+    barData: List<com.bksd.fluenty.screens.home.presentation.component.BarData>,
     trackColor: Color,
     clipPath: Path,
 ) {
     barData.forEach { bar ->
         val roundRect = RoundRect(
             rect = Rect(offset = bar.topLeft, size = bar.size),
-            cornerRadius = EchoPlayBarDefaults.CORNER_RADIUS
+            cornerRadius = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.EchoPlayBarDefaults.CORNER_RADIUS
         )
 
         clipPath.addRoundRect(roundRect)
@@ -97,7 +100,7 @@ private fun DrawScope.drawAmplitudeBars(
             color = trackColor,
             topLeft = bar.topLeft,
             size = bar.size,
-            cornerRadius = EchoPlayBarDefaults.CORNER_RADIUS
+            cornerRadius = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.EchoPlayBarDefaults.CORNER_RADIUS
         )
     }
 }
@@ -127,16 +130,16 @@ private data class BarData(
 @Composable
 private fun Preview() {
     val ratios = remember {
-        (1..EchoPlayBarDefaults.PREVIEW_BAR_COUNT)
+        (1.._root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.EchoPlayBarDefaults.PREVIEW_BAR_COUNT)
             .map { Random.nextFloat() } }
         .toImmutableList()
     FluentyTheme {
-        AudioPlayBar(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlayBar(
             amplitudeBarWidth = 3.dp,
             amplitudeBarSpacing = 4.dp,
-            trackColor = MoodUi.SAD.colorSet.desaturated,
-            trackFillColor = MoodUi.SAD.colorSet.vivid,
-            playerProgress = { EchoPlayBarDefaults.PREVIEW_PROGRESS },
+            trackColor = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.model.MoodUi.SAD.colorSet.desaturated,
+            trackFillColor = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.model.MoodUi.SAD.colorSet.vivid,
+            playerProgress = { _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.EchoPlayBarDefaults.PREVIEW_PROGRESS },
             powerRatios = ratios,
             modifier = Modifier
                 .fillMaxWidth()

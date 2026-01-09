@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component.recording
+package com.bksd.fluenty.screens.home.presentation.component.recording
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -31,7 +31,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.theme.DarkSurface
 import com.bksd.core.design_system.theme.FluentyTheme
-import com.bksd.fluenty.home.presentation.RecordingUiModel
+import com.bksd.fluenty.screens.home.presentation.RecordingUiModel
+import com.bksd.fluenty.screens.home.presentation.component.recording.drawActiveWaveform
+import com.bksd.fluenty.screens.home.presentation.component.recording.drawIdleWaveform
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlin.math.PI
@@ -60,42 +62,42 @@ private object RecordingSectionDefaults {
  */
 @Composable
 fun RecordingSection(
-    recordingUiModel: RecordingUiModel,
+    recordingUiModel: com.bksd.fluenty.screens.home.presentation.RecordingUiModel,
     duration: Duration,
     amplitudes: ImmutableList<Float>,
     onRecordClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val isRecording = recordingUiModel is RecordingUiModel.Recording
+    val isRecording = recordingUiModel is com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Recording
 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RecordingSectionDefaults.containerShape)
+            .clip(_root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSectionDefaults.containerShape)
             .background(MaterialTheme.colorScheme.surface)
             .border(
                 width = 2.dp,
                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                shape = RecordingSectionDefaults.containerShape
+                shape = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSectionDefaults.containerShape
             )
-            .padding(RecordingSectionDefaults.containerPadding),
+            .padding(_root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSectionDefaults.containerPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         // Waveform Visualizer
-        WaveformVisualizer(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.WaveformVisualizer(
             amplitudes = amplitudes,
             isRecording = isRecording,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .height(RecordingSectionDefaults.waveformHeight)
+                .height(_root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSectionDefaults.waveformHeight)
         )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         // Record Button
-        RecordButton(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordButton(
             isRecording = isRecording,
             onClick = onRecordClick,
         )
@@ -103,7 +105,7 @@ fun RecordingSection(
         Spacer(modifier = Modifier.height(16.dp))
 
         // Status Text
-        RecordingStatusText(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingStatusText(
             recordingUiModel = recordingUiModel,
             duration = duration
         )
@@ -132,9 +134,9 @@ private fun WaveformVisualizer(
     )
 
     Canvas(modifier = modifier) {
-        val barWidth = RecordingSectionDefaults.waveformBarWidth.dp.toPx()
-        val spacing = RecordingSectionDefaults.waveformBarSpacing.dp.toPx()
-        val cornerRadius = RecordingSectionDefaults.waveformCornerRadius.dp.toPx()
+        val barWidth = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSectionDefaults.waveformBarWidth.dp.toPx()
+        val spacing = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSectionDefaults.waveformBarSpacing.dp.toPx()
+        val cornerRadius = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSectionDefaults.waveformCornerRadius.dp.toPx()
         val totalBarWidth = barWidth + spacing
         val barCount = (size.width / totalBarWidth).toInt()
         val centerY = size.height / 2
@@ -224,8 +226,8 @@ private fun DrawScope.drawIdleWaveform(
 @Composable
 private fun RecordingSectionLightIdlePreview() {
     FluentyTheme(darkTheme = false) {
-        RecordingSection(
-            recordingUiModel = RecordingUiModel.Idle,
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSection(
+            recordingUiModel = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Idle,
             duration = 0.seconds,
             amplitudes = persistentListOf(),
             onRecordClick = {}
@@ -237,8 +239,8 @@ private fun RecordingSectionLightIdlePreview() {
 @Composable
 private fun RecordingSectionLightRecordingPreview() {
     FluentyTheme(darkTheme = false) {
-        RecordingSection(
-            recordingUiModel = RecordingUiModel.Recording(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSection(
+            recordingUiModel = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Recording(
                 durationSeconds = 15,
                 amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),
             ),
@@ -253,8 +255,8 @@ private fun RecordingSectionLightRecordingPreview() {
 @Composable
 private fun RecordingSectionLightCompletePreview() {
     FluentyTheme(darkTheme = false) {
-        RecordingSection(
-            recordingUiModel = RecordingUiModel.Completed(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSection(
+            recordingUiModel = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Completed(
                 audioFilePath = "/path/to/audio.mp3"
             ),
             duration = 15.seconds,
@@ -268,8 +270,8 @@ private fun RecordingSectionLightCompletePreview() {
 @Composable
 private fun RecordingSectionDarkIdlePreview() {
     FluentyTheme(darkTheme = true) {
-        RecordingSection(
-            recordingUiModel = RecordingUiModel.Idle,
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSection(
+            recordingUiModel = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Idle,
             duration = 0.seconds,
             amplitudes = persistentListOf(),
             onRecordClick = {}
@@ -281,8 +283,8 @@ private fun RecordingSectionDarkIdlePreview() {
 @Composable
 private fun RecordingSectionDarkRecordingPreview() {
     FluentyTheme(darkTheme = true) {
-        RecordingSection(
-            recordingUiModel = RecordingUiModel.Recording(
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSection(
+            recordingUiModel = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Recording(
                 durationSeconds = 15,
                 amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),
             ),

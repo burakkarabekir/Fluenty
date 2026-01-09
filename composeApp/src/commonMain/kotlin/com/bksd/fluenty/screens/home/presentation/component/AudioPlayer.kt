@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component
+package com.bksd.fluenty.screens.home.presentation.component
 
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -25,8 +25,8 @@ import com.bksd.core.design_system.theme.MoodPrimary25
 import com.bksd.core.design_system.theme.MoodPrimary35
 import com.bksd.core.design_system.theme.MoodPrimary80
 import com.bksd.core.presentation.util.formatMMSS
-import com.bksd.fluenty.home.presentation.model.MoodUi
-import com.bksd.fluenty.home.presentation.model.TrackSizeInfo
+import com.bksd.fluenty.screens.home.presentation.model.MoodUi
+import com.bksd.fluenty.screens.home.presentation.model.TrackSizeInfo
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlin.random.Random
@@ -35,8 +35,8 @@ import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun AudioPlayer(
-    moodUi: MoodUi?,
-    playbackState: PlaybackState,
+    moodUi: com.bksd.fluenty.screens.home.presentation.model.MoodUi?,
+    playbackState: com.bksd.fluenty.screens.home.presentation.component.PlaybackState,
     playerProgress: () -> Float,
     durationPlayed: Duration,
     totalPlaybackDuration: Duration,
@@ -44,7 +44,7 @@ fun AudioPlayer(
     onPlayClick: () -> Unit,
     onPauseClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onTrackSizeAvailable: (TrackSizeInfo) -> Unit,
+    onTrackSizeAvailable: (com.bksd.fluenty.screens.home.presentation.model.TrackSizeInfo) -> Unit,
     amplitudeBarWidth: Dp = 5.dp,
     amplitudeBarSpacing: Dp = 4.dp,
 ) {
@@ -81,7 +81,7 @@ fun AudioPlayer(
             modifier = Modifier
                 .height(IntrinsicSize.Min)
         ) {
-            AudioPlaybackButton(
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlaybackButton(
                 playbackState = playbackState,
                 onPlayClick = onPlayClick,
                 onPauseClick = onPauseClick,
@@ -91,7 +91,7 @@ fun AudioPlayer(
                 )
             )
 
-            AudioPlayBar(
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlayBar(
                 amplitudeBarWidth = amplitudeBarWidth,
                 amplitudeBarSpacing = amplitudeBarSpacing,
                 powerRatios = powerRatios,
@@ -108,7 +108,7 @@ fun AudioPlayer(
                     .onSizeChanged {
                         if (it.width > 0) {
                             onTrackSizeAvailable(
-                                TrackSizeInfo(
+                                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.model.TrackSizeInfo(
                                     trackWidth = it.width.toFloat(),
                                     barWidth = with(density) { amplitudeBarWidth.toPx() },
                                     spacing = with(density) { amplitudeBarSpacing.toPx() }
@@ -135,19 +135,19 @@ fun AudioPlayer(
 private fun Preview() {
         val ratios = remember { (1..30).map { Random.nextFloat() } }
     FluentyTheme {
-            AudioPlayer(
-                moodUi = MoodUi.PEACEFUL,
-                playbackState = PlaybackState.PLAYING,
-                playerProgress = { 0.5f },
-                durationPlayed = 100.seconds,
-                totalPlaybackDuration = 250.seconds,
-                powerRatios = ratios.toImmutableList(),
-                onPlayClick = {},
-                onPauseClick = {},
-                onTrackSizeAvailable = {},
-                modifier = Modifier
-                    .fillMaxWidth(),
-            )
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlayer(
+            moodUi = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.model.MoodUi.PEACEFUL,
+            playbackState = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PLAYING,
+            playerProgress = { 0.5f },
+            durationPlayed = 100.seconds,
+            totalPlaybackDuration = 250.seconds,
+            powerRatios = ratios.toImmutableList(),
+            onPlayClick = {},
+            onPauseClick = {},
+            onTrackSizeAvailable = {},
+            modifier = Modifier
+                .fillMaxWidth(),
+        )
         }
 }
 
@@ -155,9 +155,9 @@ private fun Preview() {
 @Composable
 private fun PreviewDark() {
     FluentyTheme(darkTheme = true) {
-        AudioPlayer(
-            moodUi = MoodUi.SAD,
-            playbackState = PlaybackState.PLAYING,
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlayer(
+            moodUi = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.model.MoodUi.SAD,
+            playbackState = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PLAYING,
             playerProgress = { 0.5f },
             durationPlayed = 100.seconds,
             totalPlaybackDuration = 250.seconds,

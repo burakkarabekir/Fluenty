@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation
+package com.bksd.fluenty.screens.home.presentation
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -23,9 +23,9 @@ import com.bksd.core.presentation.permission.PermissionState
 import com.bksd.core.presentation.permission.rememberPermissionController
 import com.bksd.core.presentation.util.ObserveAsEvents
 import com.bksd.core.presentation.util.UiText
-import com.bksd.fluenty.home.presentation.component.DailyTopicCard
-import com.bksd.fluenty.home.presentation.component.GreetingHeader
-import com.bksd.fluenty.home.presentation.component.recording.RecordingSection
+import com.bksd.fluenty.screens.home.presentation.component.DailyTopicCard
+import com.bksd.fluenty.screens.home.presentation.component.GreetingHeader
+import com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSection
 import fluenty.composeapp.generated.resources.Res
 import fluenty.composeapp.generated.resources.microphone_permission_denied
 import fluenty.composeapp.generated.resources.permission_open_settings
@@ -37,7 +37,7 @@ import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun HomeRoot() {
-    val viewModel: HomeViewModel = koinViewModel()
+    val viewModel: com.bksd.fluenty.screens.home.presentation.HomeViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -45,28 +45,28 @@ fun HomeRoot() {
 
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
-            is HomeEvent.ShowError -> scope.launch {
+            is com.bksd.fluenty.screens.home.presentation.HomeEvent.ShowError -> scope.launch {
                 snackbarHostState.showSnackbar(event.message)
             }
 
-            is HomeEvent.NavigateToDailyTopic -> Unit
-            is HomeEvent.RecordingCompleted -> scope.launch {
+            is com.bksd.fluenty.screens.home.presentation.HomeEvent.NavigateToDailyTopic -> Unit
+            is com.bksd.fluenty.screens.home.presentation.HomeEvent.RecordingCompleted -> scope.launch {
                 snackbarHostState.showSnackbar("Recording saved!")
             }
 
-            HomeEvent.RequestAudioPermission -> {
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeEvent.RequestAudioPermission -> {
                 scope.launch {
-                    handleAudioPermission(
+                    _root_ide_package_.com.bksd.fluenty.screens.home.presentation.handleAudioPermission(
                         permissionController = permissionController,
                         snackbarHostState = snackbarHostState,
-                        onGranted = { viewModel.onAction(HomeAction.OnAudioPermissionGranted) }
+                        onGranted = { viewModel.onAction(_root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnAudioPermissionGranted) }
                     )
                 }
             }
         }
     }
 
-    HomeScreen(
+    _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeScreen(
         state = state,
         onAction = viewModel::onAction,
         snackbarHostState = snackbarHostState
@@ -75,8 +75,8 @@ fun HomeRoot() {
 
 @Composable
 fun HomeScreen(
-    state: HomeState,
-    onAction: (HomeAction) -> Unit,
+    state: com.bksd.fluenty.screens.home.presentation.HomeState,
+    onAction: (com.bksd.fluenty.screens.home.presentation.HomeAction) -> Unit,
     snackbarHostState: SnackbarHostState,
 ) {
     FluentyScaffold(
@@ -87,7 +87,7 @@ fun HomeScreen(
                 FluentyTopBar(
                     showDivider = false,
                     titleContent = {
-                        GreetingHeader(
+                        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.GreetingHeader(
                             username = state.username
                         )
                     }
@@ -95,9 +95,15 @@ fun HomeScreen(
             }
         ) {
             state.dailyTopic?.let { topic ->
-                DailyTopicCard(
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.DailyTopicCard(
                     topic = topic,
-                    onClick = { onAction(HomeAction.OnDailyTopicClick(topic)) }
+                    onClick = {
+                        onAction(
+                            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnDailyTopicClick(
+                                topic
+                            )
+                        )
+                    }
                 )
             }
 
@@ -106,20 +112,26 @@ fun HomeScreen(
             // Recording Section
             val recordingState = state.recordingUi
             val (duration, amplitudes) = when (recordingState) {
-                is RecordingUiModel.Recording -> {
+                is com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Recording -> {
                     recordingState.duration to recordingState.amplitudes.toImmutableList()
                 }
 
                 else -> 0.seconds to persistentListOf()
             }
-            RecordingSection(
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.recording.RecordingSection(
                 recordingUiModel = recordingState,
                 duration = duration,
                 amplitudes = amplitudes,
                 onRecordClick = {
                     when (recordingState) {
-                        is RecordingUiModel.Idle -> onAction(HomeAction.OnRecordClick)
-                        is RecordingUiModel.Recording -> onAction(HomeAction.OnStopRecording)
+                        is com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Idle -> onAction(
+                            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnRecordClick
+                        )
+
+                        is com.bksd.fluenty.screens.home.presentation.RecordingUiModel.Recording -> onAction(
+                            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeAction.OnStopRecording
+                        )
+
                         else -> Unit
                     }
                 }
@@ -144,7 +156,7 @@ private suspend fun handleAudioPermission(
         PermissionState.GRANTED -> onGranted()
         PermissionState.DENIED,
         PermissionState.PERMANENTLY_DENIED -> {
-            showPermissionSnackbar(
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.showPermissionSnackbar(
                 snackbarHostState = snackbarHostState,
                 onActionClick = { permissionController.openAppSettings() }
             )
@@ -172,8 +184,8 @@ private suspend fun showPermissionSnackbar(
 @Composable
 private fun Preview() {
     FluentyTheme(darkTheme = true) {
-        HomeScreen(
-            state = HomeState(),
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeScreen(
+            state = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.HomeState(),
             onAction = {},
             snackbarHostState = remember { SnackbarHostState() }
         )

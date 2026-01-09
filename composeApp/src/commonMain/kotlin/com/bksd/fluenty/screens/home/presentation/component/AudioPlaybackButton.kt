@@ -1,4 +1,4 @@
-package com.bksd.fluenty.home.presentation.component
+package com.bksd.fluenty.screens.home.presentation.component
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
@@ -24,7 +24,7 @@ enum class PlaybackState { PLAYING, PAUSED, STOPPED }
 
 @Composable
 fun AudioPlaybackButton(
-    playbackState: PlaybackState,
+    playbackState: com.bksd.fluenty.screens.home.presentation.component.PlaybackState,
     onPlayClick: () -> Unit,
     onPauseClick: () -> Unit,
     colors: IconButtonColors,
@@ -34,9 +34,9 @@ fun AudioPlaybackButton(
         modifier = modifier
             .defaultShadow(),
         onClick = when (playbackState) {
-            PlaybackState.PLAYING -> onPauseClick
-            PlaybackState.PAUSED,
-            PlaybackState.STOPPED,
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PLAYING -> onPauseClick
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PAUSED,
+            _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.STOPPED,
                 -> onPlayClick
         },
         colors = colors,
@@ -44,15 +44,15 @@ fun AudioPlaybackButton(
         ) {
         Icon(
             imageVector = when (playbackState) {
-                PlaybackState.PLAYING -> Icons.Filled.Pause
-                PlaybackState.PAUSED,
-                PlaybackState.STOPPED,
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PLAYING -> Icons.Filled.Pause
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PAUSED,
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.STOPPED,
                     -> Icons.Filled.PlayArrow
             },
             contentDescription = when (playbackState) {
-                PlaybackState.PLAYING -> stringResource(Res.string.playing)
-                PlaybackState.PAUSED -> stringResource(Res.string.paused)
-                PlaybackState.STOPPED -> stringResource(Res.string.stopped)
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PLAYING -> stringResource(Res.string.playing)
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PAUSED -> stringResource(Res.string.paused)
+                _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.STOPPED -> stringResource(Res.string.stopped)
             }
         )
     }
@@ -62,8 +62,8 @@ fun AudioPlaybackButton(
 @Composable
 private fun Preview() {
     FluentyTheme {
-        AudioPlaybackButton(
-            playbackState = PlaybackState.PLAYING,
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlaybackButton(
+            playbackState = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PLAYING,
             onPlayClick = {},
             onPauseClick = {},
             colors = IconButtonDefaults.filledIconButtonColors(
@@ -78,8 +78,8 @@ private fun Preview() {
 @Composable
 private fun PreviewDark() {
     FluentyTheme(darkTheme = true) {
-        AudioPlaybackButton(
-            playbackState = PlaybackState.PAUSED,
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlaybackButton(
+            playbackState = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.PAUSED,
             onPlayClick = {},
             onPauseClick = {},
             colors = IconButtonDefaults.filledIconButtonColors(
@@ -94,8 +94,8 @@ private fun PreviewDark() {
 @Composable
 private fun PreviewStoppedDark() {
     FluentyTheme(darkTheme = true) {
-        AudioPlaybackButton(
-            playbackState = PlaybackState.STOPPED,
+        _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.AudioPlaybackButton(
+            playbackState = _root_ide_package_.com.bksd.fluenty.screens.home.presentation.component.PlaybackState.STOPPED,
             onPlayClick = {},
             onPauseClick = {},
             colors = IconButtonDefaults.filledIconButtonColors(
