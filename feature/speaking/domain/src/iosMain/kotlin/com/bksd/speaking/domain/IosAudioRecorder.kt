@@ -3,8 +3,15 @@
 package com.bksd.speaking.domain
 
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import platform.AVFAudio.AVAudioRecorder
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryRecord
@@ -25,6 +32,10 @@ internal class IosAudioRecorder : AudioRecorder {
     private var recorder: AVAudioRecorder? = null
     private var startTimestamp: Long = 0L
     private var outputUrl: NSURL? = null
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var samplingJob: Job? = null
+    private val amplitudes = mutableListOf<Float>()
 
     override fun start(): Result<Unit> = runCatching {
         val session = AVAudioSession.sharedInstance()
@@ -54,7 +65,9 @@ internal class IosAudioRecorder : AudioRecorder {
             uRL = url,
             settings = settings,
             error = null
-        )
+        ).apply {
+            meteringEnabled = true
+        }
 
         recorder?.prepareToRecord()
         recorder?.record()
@@ -62,22 +75,28 @@ internal class IosAudioRecorder : AudioRecorder {
         startTimestamp =
             (NSDate().timeIntervalSince1970 * 1000).toLong()
 
-        _state.value = RecordingState.Recording
+        amplitudes.clear()
+        _state.value = RecordingState.Recording()
+        startSampling()
     }
 
     override fun pause(): Result<Unit> = runCatching {
         recorder?.pause()
-        _state.value = RecordingState.Paused
+        samplingJob?.cancel()
+        val currentData = getCurrentRecordingData()
+        _state.value = RecordingState.Paused(currentData)
     }
 
     override fun resume(): Result<Unit> = runCatching {
         recorder?.record()
-        _state.value = RecordingState.Recording
+        _state.value = RecordingState.Recording(getCurrentRecordingData())
+        startSampling()
     }
 
     override fun stop(): Result<AudioRecording> = runCatching {
         val url = outputUrl ?: error("No recording in progress")
 
+        samplingJob?.cancel()
         recorder?.stop()
         recorder = null
 
@@ -87,6 +106,7 @@ internal class IosAudioRecorder : AudioRecorder {
         val duration =
             (endTimestamp - startTimestamp).milliseconds
 
+        amplitudes.clear()
         _state.value = RecordingState.Idle
 
         AudioRecording(
@@ -96,6 +116,7 @@ internal class IosAudioRecorder : AudioRecorder {
     }
 
     override fun cancel() {
+        samplingJob?.cancel()
         recorder?.stop()
         recorder = null
 
@@ -104,6 +125,44 @@ internal class IosAudioRecorder : AudioRecorder {
         }
 
         outputUrl = null
+        amplitudes.clear()
         _state.value = RecordingState.Idle
+    }
+
+    private fun startSampling() {
+        samplingJob?.cancel()
+        samplingJob = scope.launch {
+            while (isActive) {
+                delay(SAMPLING_INTERVAL_MS)
+                val amplitude = getAmplitude()
+                amplitudes.add(amplitude)
+                if (amplitudes.size > MAX_AMPLITUDE_SAMPLES) {
+                    amplitudes.removeAt(0)
+                }
+                _state.value = RecordingState.Recording(getCurrentRecordingData())
+            }
+        }
+    }
+
+    private fun getAmplitude(): Float {
+        recorder?.updateMeters()
+        // averagePowerForChannel returns dB value, typically -160 to 0
+        val power = recorder?.averagePowerForChannel(0u) ?: -160f
+        // Normalize to 0-1 range
+        return ((power + 160f) / 160f).coerceIn(0f, 1f)
+    }
+
+    private fun getCurrentRecordingData(): RecordingData {
+        val currentTimestamp = (NSDate().timeIntervalSince1970 * 1000).toLong()
+        val durationSeconds = ((currentTimestamp - startTimestamp) / 1000).toInt()
+        return RecordingData(
+            durationSeconds = durationSeconds,
+            amplitudes = amplitudes.toList()
+        )
+    }
+
+    private companion object {
+        const val SAMPLING_INTERVAL_MS = 100L
+        const val MAX_AMPLITUDE_SAMPLES = 50
     }
 }
