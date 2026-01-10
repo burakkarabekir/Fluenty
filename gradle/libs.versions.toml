@@ -77,6 +77,8 @@ coil-network = "3.3.0"
 [libraries]
 androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "androidx-lifecycle" }
 
+insert-koin-koin-android = { module = "io.insert-koin:koin-android" }
+insert-koin-koin-core = { module = "io.insert-koin:koin-core" }
 koin-bom = { group = "io.insert-koin", name = "koin-bom", version.ref = "koin" }
 
 # ==================== Gradle Plugins ====================

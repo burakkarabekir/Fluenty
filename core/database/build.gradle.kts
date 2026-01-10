@@ -1,0 +1,29 @@
+plugins {
+    alias(libs.plugins.convention.kmp.library)
+    alias(libs.plugins.convention.room)
+}
+
+kotlin {
+    sourceSets {
+        commonMain {
+            dependencies {
+                implementation(libs.kotlin.stdlib)
+                implementation(projects.core.data)
+                implementation(projects.core.domain)
+                implementation(project.dependencies.platform(libs.koin.bom))
+                implementation(libs.insert.koin.koin.core)
+            }
+        }
+
+        androidMain {
+            dependencies {
+                implementation(libs.insert.koin.koin.android)
+            }
+        }
+
+        iosMain {
+            dependencies {
+            }
+        }
+    }
+}

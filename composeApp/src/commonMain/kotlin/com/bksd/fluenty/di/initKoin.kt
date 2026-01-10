@@ -1,6 +1,7 @@
 package com.bksd.fluenty.di
 
 import com.bksd.core.data.di.coreDataModule
+import com.bksd.core.database.di.databaseModule
 import com.bksd.fluenty.screens.home.di.homeModule
 import com.bksd.fluenty.screens.journal.di.journalModule
 import com.bksd.speaking.domain.di.speakingDomainModule
@@ -14,6 +15,7 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             appModule,
             coreDataModule,
             navigationModule,
+            databaseModule,
             homeModule,
             journalModule,
             speakingDomainModule,
