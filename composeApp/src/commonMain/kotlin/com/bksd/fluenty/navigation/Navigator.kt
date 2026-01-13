@@ -1,7 +1,6 @@
 package com.bksd.fluenty.navigation
 
 import androidx.navigation3.runtime.NavKey
-import com.bksd.core.domain.logging.AppLogger
 import com.bksd.fluenty.navigation.route.Route
 
 /**
@@ -10,7 +9,7 @@ import com.bksd.fluenty.navigation.route.Route
  */
 class Navigator(
     val state: NavigationState,
-    private val logger: AppLogger,
+    //private val logger: AppLogger,
 ) {
 
     /**
@@ -20,14 +19,14 @@ class Navigator(
     fun <T : NavKey> navigate(route: T) {
         if (route in state.backStacks.keys) {
             state.topLevelRoute = route
-            logger.debug ("Navigated to top-level route: $route" )
+           // logger.debug ("Navigated to top-level route: $route" )
         } else {
             val currentStack = state.backStacks[state.topLevelRoute]
             if (currentStack != null) {
                 currentStack.add(route)
-                logger.debug ( "Added route $route to stack of ${state.topLevelRoute}" )
+           //     logger.debug ( "Added route $route to stack of ${state.topLevelRoute}" )
             } else {
-                logger.debug ("Failed to navigate: back stack for ${state.topLevelRoute} is null" )
+          //      logger.debug ("Failed to navigate: back stack for ${state.topLevelRoute} is null" )
             }
         }
     }
@@ -91,24 +90,24 @@ class Navigator(
         val currentStack = state.backStacks[state.topLevelRoute]
 
         if (currentStack == null) {
-            logger.debug ("Back stack for ${state.topLevelRoute} doesn't exist. Falling back to start route." )
+            // logger.debug ("Back stack for ${state.topLevelRoute} doesn't exist. Falling back to start route." )
             state.topLevelRoute = state.startRoute
             return
         }
 
         if (currentStack.isEmpty()) {
-            logger.debug ("Back stack is empty. Staying at current route: ${state.topLevelRoute}" )
+           //  logger.debug ("Back stack is empty. Staying at current route: ${state.topLevelRoute}" )
             return
         }
 
         val currentRoute = currentStack.last()
 
         if (currentRoute == state.topLevelRoute) {
-            logger.debug ( "At top-level route. Navigating to start route: ${state.startRoute}" )
+            //logger.debug ( "At top-level route. Navigating to start route: ${state.startRoute}" )
             state.topLevelRoute = state.startRoute
         } else {
             val removed = currentStack.removeLastOrNull()
-            logger.debug ( "Removed route from stack: $removed" )
+        //    logger.debug ( "Removed route from stack: $removed" )
         }
     }
 
@@ -117,7 +116,7 @@ class Navigator(
      * Useful for resetting navigation state.
      */
     fun navigateToStart() {
-        logger.debug ( "Navigating to start route: ${state.startRoute}" )
+      //  logger.debug ( "Navigating to start route: ${state.startRoute}" )
         state.topLevelRoute = state.startRoute
     }
 

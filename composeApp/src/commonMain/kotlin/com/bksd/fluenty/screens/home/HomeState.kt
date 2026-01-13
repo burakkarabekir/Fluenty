@@ -1,6 +1,7 @@
 package com.bksd.fluenty.screens.home
 
 import androidx.compose.runtime.Immutable
+import com.bksd.core.domain.model.RecordingDetails
 import com.bksd.core.presentation.util.UiText
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -35,5 +36,5 @@ sealed interface RecordingUiModel {
         val duration: Duration get() = durationSeconds.seconds
     }
     data object Processing : RecordingUiModel
-    data class Completed(val audioFilePath: String) : RecordingUiModel
+    data class Completed(val recordingDetails: RecordingDetails) : RecordingUiModel
 }

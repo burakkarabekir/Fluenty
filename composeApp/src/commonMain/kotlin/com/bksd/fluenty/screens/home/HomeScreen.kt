@@ -17,6 +17,7 @@ import com.bksd.core.design_system.component.layout.FluentyScaffold
 import com.bksd.core.design_system.component.layout.FluentySurface
 import com.bksd.core.design_system.component.layout.FluentyTopBar
 import com.bksd.core.design_system.theme.FluentyTheme
+import com.bksd.core.domain.model.RecordingDetails
 import com.bksd.core.presentation.permission.Permission
 import com.bksd.core.presentation.permission.PermissionController
 import com.bksd.core.presentation.permission.PermissionState
@@ -36,7 +37,9 @@ import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.Duration.Companion.seconds
 
 @Composable
-fun HomeRoot() {
+fun HomeRoot(
+    navigateToCreateJournal: (RecordingDetails) -> Unit
+) {
     val viewModel: HomeViewModel = koinViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -51,6 +54,7 @@ fun HomeRoot() {
 
             is HomeEvent.NavigateToDailyTopic -> Unit
             is HomeEvent.RecordingCompleted -> scope.launch {
+                navigateToCreateJournal(event.recordingDetails)
                 snackbarHostState.showSnackbar("Recording saved!")
             }
 

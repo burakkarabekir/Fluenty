@@ -13,15 +13,12 @@ kotlin {
         }
         commonMain.dependencies {
             implementation(projects.core.data)
-            implementation(projects.core.database)
-            implementation(projects.core.domain)
             implementation(projects.core.presentation)
-            implementation(projects.core.designSystem)
 
-            implementation(projects.feature.speaking.domain)
+            implementation(projects.feature.speaking.presentation)
 
-            /*implementation(projects.feature.auth.domain)
-            implementation(projects.feature.auth.presentation)*/
+            implementation(projects.feature.journal.data)
+            implementation(projects.feature.journal.presentation)
 
             implementation(libs.bundles.compose)
             implementation(libs.coil.compose)

@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.theme.FluentyTheme
+import com.bksd.core.domain.model.RecordingDetails
 import com.bksd.fluenty.screens.home.RecordingUiModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -254,7 +255,10 @@ private fun RecordingSectionLightCompletePreview() {
     FluentyTheme(darkTheme = false) {
         RecordingSection(
             recordingUiModel = RecordingUiModel.Completed(
-                audioFilePath = "/path/to/audio.mp3"
+                RecordingDetails(
+                    filePath = null,
+                    duration = 15.seconds
+                )
             ),
             duration = 15.seconds,
             amplitudes = persistentListOf(0.3f, 0.5f, 0.8f, 0.4f, 0.6f, 0.9f, 0.3f, 0.7f),

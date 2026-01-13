@@ -3,6 +3,7 @@ package com.bksd.fluenty.screens.home
 import androidx.lifecycle.viewModelScope
 import com.bksd.core.presentation.util.BaseViewModel
 import com.bksd.core.presentation.util.UiText
+import com.bksd.fluenty.screens.home.mapper.toRecordingDetails
 import com.bksd.fluenty.screens.home.mapper.toUiState
 import com.bksd.speaking.domain.AudioRecorder
 import fluenty.composeapp.generated.resources.Res
@@ -15,7 +16,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
 class HomeViewModel(
-    private val audioRecorder: AudioRecorder
+    private val audioRecorder: AudioRecorder,
 ) : BaseViewModel<HomeAction, HomeEvent>() {
 
     private var hasLoadedInitialData = false
@@ -52,7 +53,7 @@ class HomeViewModel(
     }
 
     private fun startRecording() = launch {
-            audioRecorder.start()
+        audioRecorder.play()
                 .onFailure { error ->
                     sendEvent(
                         HomeEvent.ShowError(
@@ -73,12 +74,13 @@ class HomeViewModel(
 
         audioRecorder.stop()
             .onSuccess { recording ->
+                val recordingDetails = recording.toRecordingDetails()
                 _state.update {
                     it.copy(
-                        recordingUi = RecordingUiModel.Completed(recording.filePath)
+                        recordingUi = RecordingUiModel.Completed(recordingDetails)
                     )
                 }
-                sendEvent(HomeEvent.RecordingCompleted(recording.filePath))
+                sendEvent(HomeEvent.RecordingCompleted(recordingDetails))
             }
             .onFailure { error ->
                 _state.update { it.copy(recordingUi = RecordingUiModel.Idle) }

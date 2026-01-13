@@ -1,6 +1,7 @@
 package com.bksd.fluenty.navigation.route
 
 import androidx.navigation3.runtime.NavKey
+import com.bksd.core.domain.model.RecordingDetails
 import kotlinx.serialization.Serializable
 
 /**
@@ -32,4 +33,7 @@ sealed interface Route : NavKey {
         @Serializable
         data object Favorites : Route
     }
+
+    @Serializable
+    data class CreateJournal(val recordingDetails: RecordingDetails) : Route
 }

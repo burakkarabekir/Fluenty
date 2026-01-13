@@ -14,7 +14,8 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.bksd.fluenty.navigation.route.Route
 import com.bksd.fluenty.screens.home.HomeRoot
-import com.bksd.fluenty.screens.journal.JournalRoot
+import com.bksd.journal.presentation.create.CreateJournalRoot
+import com.bksd.journal.presentation.list.JournalRoot
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
@@ -60,7 +61,13 @@ fun NavigationRoot(
             entries = navigationState.toEntries(
                 entryProvider {
                     entry<Route.Main.Home> {
-                        HomeRoot()
+                        HomeRoot(
+                            navigateToCreateJournal = { recordingDetails ->
+                                navigator.navigate(
+                                    Route.CreateJournal(recordingDetails)
+                                )
+                            }
+                        )
                     }
 
                     entry<Route.Main.Journal> {
@@ -69,6 +76,14 @@ fun NavigationRoot(
 
                     entry<Route.Main.Favorites> {
                         FavoriteScreen()
+                    }
+                    entry<Route.CreateJournal> { backStackEntry ->
+                        CreateJournalRoot(
+                            tempFilePath = backStackEntry.recordingDetails.filePath.orEmpty(),
+                            amplitudes = backStackEntry.recordingDetails.amplitudes,
+                            duration = backStackEntry.recordingDetails.duration,
+                            onConfirmLeave = { navigator.goBack() }
+                        )
                     }
                 }
             )
