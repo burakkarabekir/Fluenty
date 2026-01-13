@@ -5,7 +5,6 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 
 val DarkColorScheme = darkColorScheme(
     // Primary colors
@@ -141,6 +140,12 @@ val ColorScheme.primary95: Color
 
 val ColorScheme.primary90: Color
     get() = Primary90
+
+val ColorScheme.secondary70: Color
+    get() = Secondary70
+
+val ColorScheme.secondary95: Color
+    get() = Secondary95
 
 val ColorScheme.textFieldBgPassive: Color
     get() = TextFieldBgPassive

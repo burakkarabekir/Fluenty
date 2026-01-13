@@ -117,3 +117,6 @@ val Excited95 = Color(0xFF723602)
 val MoodPrimary25 = Color(0xFFEEF0FF)
 val MoodPrimary35 = Color(0xFFBAC6E9)
 val MoodPrimary80 = Color(0xFF00419C)
+
+val Secondary70 = Color(0xFF9FABCD)
+val Secondary95 = Color(0xFFEEF0FF)

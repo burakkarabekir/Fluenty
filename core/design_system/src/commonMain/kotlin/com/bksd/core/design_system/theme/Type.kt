@@ -130,7 +130,7 @@ val Typography
         displayMedium = TextStyle(
             fontFamily = Urbanist,
             fontWeight = FontWeight.ExtraBold,
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             lineHeight = 14.sp
         ),
         displaySmall = TextStyle(
