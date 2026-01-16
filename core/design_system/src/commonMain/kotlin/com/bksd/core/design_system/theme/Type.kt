@@ -46,7 +46,7 @@ val Urbanist
 val Typography.labelXSmall: TextStyle
     @Composable get() = TextStyle(
         fontFamily = Urbanist,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.ExtraBold,
         fontSize = 11.sp,
         lineHeight = 14.sp
     )
@@ -126,6 +126,12 @@ val Typography
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
             lineHeight = 18.sp
+        ),
+        displayLarge = TextStyle(
+            fontFamily = Urbanist,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 24.sp,
+            lineHeight = 28.sp
         ),
         displayMedium = TextStyle(
             fontFamily = Urbanist,

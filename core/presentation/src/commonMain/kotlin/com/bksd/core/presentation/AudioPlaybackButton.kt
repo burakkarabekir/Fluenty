@@ -1,7 +1,6 @@
-package com.bksd.fluenty.screens.home.component
+package com.bksd.core.presentation
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -11,48 +10,46 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.bksd.core.design_system.theme.FluentyTheme
 import androidx.compose.ui.tooling.preview.Preview
+import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.design_system.util.defaultShadow
-import fluenty.core.design_system.generated.resources.Res
+import com.bksd.core.presentation.model.PlaybackState
+import fluenty.core.design_system.generated.resources.Res as DesignSystemR
+import fluenty.core.presentation.generated.resources.Res
 import fluenty.core.design_system.generated.resources.paused
 import fluenty.core.design_system.generated.resources.playing
 import fluenty.core.design_system.generated.resources.stopped
+import fluenty.core.presentation.generated.resources.ic_pause
 import org.jetbrains.compose.resources.stringResource
-
-enum class PlaybackState { PLAYING, PAUSED, STOPPED }
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun AudioPlaybackButton(
     playbackState: PlaybackState,
     onPlayClick: () -> Unit,
     onPauseClick: () -> Unit,
-    colors: IconButtonColors,
     modifier: Modifier = Modifier,
+    colors: IconButtonColors = IconButtonDefaults.filledIconButtonColors(),
 ) {
     FilledIconButton(
-        modifier = modifier
-            .defaultShadow(),
         onClick = when (playbackState) {
             PlaybackState.PLAYING -> onPauseClick
             PlaybackState.PAUSED,
-            PlaybackState.STOPPED,
-                -> onPlayClick
+            PlaybackState.STOPPED -> onPlayClick
         },
+        modifier = modifier.defaultShadow(),
         colors = colors,
-
-        ) {
+    ) {
         Icon(
             imageVector = when (playbackState) {
-                PlaybackState.PLAYING -> Icons.Filled.Pause
+                PlaybackState.PLAYING -> vectorResource(Res.drawable.ic_pause)
                 PlaybackState.PAUSED,
-                PlaybackState.STOPPED,
-                    -> Icons.Filled.PlayArrow
+                PlaybackState.STOPPED -> Icons.Filled.PlayArrow
             },
             contentDescription = when (playbackState) {
-                PlaybackState.PLAYING -> stringResource(Res.string.playing)
-                PlaybackState.PAUSED -> stringResource(Res.string.paused)
-                PlaybackState.STOPPED -> stringResource(Res.string.stopped)
+                PlaybackState.PLAYING -> stringResource(DesignSystemR.string.playing)
+                PlaybackState.PAUSED -> stringResource(DesignSystemR.string.paused)
+                PlaybackState.STOPPED -> stringResource(DesignSystemR.string.stopped)
             }
         )
     }

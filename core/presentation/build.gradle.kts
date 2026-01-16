@@ -6,8 +6,12 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
+                api(projects.core.domain)
+                api(projects.core.designSystem)
+
                 implementation(libs.kotlin.stdlib)
-                implementation(projects.core.domain)
+                implementation(libs.coil.compose)
+
                 implementation(libs.bundles.jetbrains.adaptive)
                 implementation(libs.bundles.lifecycle)
                 implementation(libs.bundles.koin.core.bundle)
