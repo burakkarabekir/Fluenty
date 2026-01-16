@@ -1,4 +1,4 @@
-package com.bksd.journal.presentation.component
+package com.bksd.journal.presentation.component.audio
 
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
