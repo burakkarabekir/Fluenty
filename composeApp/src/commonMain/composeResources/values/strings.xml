@@ -3,10 +3,6 @@
     <string name="home_greeting">Hi, </string>
 
     <!-- Recording Status Messages -->
-    <string name="recording_idle_prompt">Tap to share your thoughts…</string>
-    <string name="recording_in_progress">Recording %1$s</string>
-    <string name="recording_processing">Saving your entry…</string>
-    <string name="recording_completed">Entry saved to journal</string>
     <string name="microphone_permission_denied">Ready to practice?</string>
     <string name="permission_open_settings">Open Settings</string>
     <string name="error_couldnt_save_file">Oops, saving the file failed.</string>
