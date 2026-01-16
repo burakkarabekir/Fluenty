@@ -32,7 +32,7 @@ internal class AndroidAudioRecorder(
     private var samplingJob: Job? = null
     private val amplitudes = mutableListOf<Float>()
 
-    override fun start(): Result<Unit> = runCatching {
+    override fun play(): Result<Unit> = runCatching {
         check(_state.value == RecordingState.Idle) {
             "Recorder is not idle"
         }
@@ -92,13 +92,14 @@ internal class AndroidAudioRecorder(
         val duration =
             (System.currentTimeMillis() - startTimestamp).milliseconds
 
-        amplitudes.clear()
-        _state.value = RecordingState.Idle
-
         AudioRecording(
             filePath = file.absolutePath,
+            amplitudes = amplitudes.toPersistentList(),
             duration = duration
         )
+    }.also {
+        _state.value = RecordingState.Idle
+        amplitudes.clear()
     }
 
     override fun cancel() {

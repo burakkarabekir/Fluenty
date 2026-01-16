@@ -10,12 +10,13 @@ kotlin {
 
                 implementation(projects.core.domain)
                 implementation(projects.core.designSystem)
-                implementation(projects.feature.speaking.domain)
+                api(projects.feature.speaking.domain)
 
                 implementation(libs.bundles.jetbrains.adaptive)
                 implementation(libs.bundles.navigation3)
                 implementation(libs.jetbrains.compose.backhandler)
                 implementation(libs.kotlinx.datetime)
+                implementation(libs.jetbrains.kotlinx.collections.immutable)
 
                 implementation(libs.components.resources)
                 implementation(libs.ui.tooling.preview)

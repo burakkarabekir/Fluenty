@@ -1,4 +1,4 @@
-package com.bksd.fluenty.screens.home.component.recording
+package com.bksd.speaking.presentation.component
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -28,9 +29,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.bksd.core.design_system.theme.ErrorRed
-import fluenty.composeapp.generated.resources.Res
-import fluenty.composeapp.generated.resources.ic_mic
+import fluenty.feature.speaking.presentation.generated.resources.Res
+import fluenty.feature.speaking.presentation.generated.resources.ic_mic
 import org.jetbrains.compose.resources.vectorResource
 
 private object RecordButtonDefaults {
@@ -49,7 +49,7 @@ internal fun RecordButton(
 
     // Button color animation
     val buttonColor by animateColorAsState(
-        targetValue = if (isRecording) ErrorRed.copy(alpha = 0.9f) else ErrorRed,
+        targetValue = if (isRecording) MaterialTheme.colorScheme.error.copy(alpha = 0.9f) else MaterialTheme.colorScheme.error,
         animationSpec = tween(durationMillis = 200),
         label = "buttonColorAnimation"
     )
@@ -89,7 +89,7 @@ internal fun RecordButton(
                 if (isRecording) {
                     Modifier
                         .background(
-                            color = ErrorRed.copy(alpha = pulseAlpha * 0.3f),
+                            color = MaterialTheme.colorScheme.error.copy(alpha = pulseAlpha * 0.3f),
                             shape = CircleShape
                         )
                         .padding(8.dp)
@@ -114,7 +114,7 @@ internal fun RecordButton(
                 imageVector = vectorResource(Res.drawable.ic_mic),
                 contentDescription = if (isRecording) "Stop recording" else "Start recording",
                 tint = Color.White,
-                modifier = Modifier.Companion.size(RecordButtonDefaults.recordButtonIconSize)
+                modifier = Modifier.size(RecordButtonDefaults.recordButtonIconSize)
             )
         }
     }

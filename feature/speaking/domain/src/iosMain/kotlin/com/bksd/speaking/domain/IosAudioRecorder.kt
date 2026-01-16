@@ -21,7 +21,11 @@ import platform.AVFAudio.AVNumberOfChannelsKey
 import platform.AVFAudio.AVSampleRateKey
 import platform.AVFAudio.setActive
 import platform.CoreAudioTypes.kAudioFormatMPEG4AAC
-import platform.Foundation.*
+import platform.Foundation.NSDate
+import platform.Foundation.NSFileManager
+import platform.Foundation.NSTemporaryDirectory
+import platform.Foundation.NSURL
+import platform.Foundation.timeIntervalSince1970
 import kotlin.time.Duration.Companion.milliseconds
 
 internal class IosAudioRecorder : AudioRecorder {
@@ -37,7 +41,7 @@ internal class IosAudioRecorder : AudioRecorder {
     private var samplingJob: Job? = null
     private val amplitudes = mutableListOf<Float>()
 
-    override fun start(): Result<Unit> = runCatching {
+    override fun play(): Result<Unit> = runCatching {
         val session = AVAudioSession.sharedInstance()
 
         session.setCategory(
