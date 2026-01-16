@@ -26,7 +26,8 @@ import com.bksd.core.presentation.util.ObserveAsEvents
 import com.bksd.core.presentation.util.UiText
 import com.bksd.fluenty.screens.home.component.DailyTopicCard
 import com.bksd.fluenty.screens.home.component.GreetingHeader
-import com.bksd.fluenty.screens.home.component.recording.RecordingSection
+import com.bksd.speaking.presentation.component.SpeakingCard
+import com.bksd.speaking.presentation.component.model.RecordingUiState
 import fluenty.composeapp.generated.resources.Res
 import fluenty.composeapp.generated.resources.microphone_permission_denied
 import fluenty.composeapp.generated.resources.permission_open_settings
@@ -117,23 +118,23 @@ private fun HomeScreen(
             // Recording Section
             val recordingState = state.recordingUi
             val (duration, amplitudes) = when (recordingState) {
-                is RecordingUiModel.Recording -> {
+                is RecordingUiState.Recording -> {
                     recordingState.duration to recordingState.amplitudes.toImmutableList()
                 }
 
                 else -> 0.seconds to persistentListOf()
             }
-            RecordingSection(
-                recordingUiModel = recordingState,
+            SpeakingCard(
+                uiState = recordingState,
                 duration = duration,
                 amplitudes = amplitudes,
                 onRecordClick = {
                     when (recordingState) {
-                        is RecordingUiModel.Idle -> onAction(
+                        is RecordingUiState.Idle -> onAction(
                             HomeAction.OnRecordClick
                         )
 
-                        is RecordingUiModel.Recording -> onAction(
+                        is RecordingUiState.Recording -> onAction(
                             HomeAction.OnStopRecording
                         )
 

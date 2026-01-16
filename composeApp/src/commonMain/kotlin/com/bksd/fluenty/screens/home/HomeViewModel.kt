@@ -6,6 +6,7 @@ import com.bksd.core.presentation.util.UiText
 import com.bksd.fluenty.screens.home.mapper.toRecordingDetails
 import com.bksd.fluenty.screens.home.mapper.toUiState
 import com.bksd.speaking.domain.AudioRecorder
+import com.bksd.speaking.presentation.component.model.RecordingUiState
 import fluenty.composeapp.generated.resources.Res
 import fluenty.composeapp.generated.resources.error_couldnt_save_file
 import fluenty.composeapp.generated.resources.error_recording_stop
@@ -68,7 +69,7 @@ class HomeViewModel(
     private fun stopRecording() = launch {
         _state.update {
             it.copy(
-                recordingUi = RecordingUiModel.Processing
+                recordingUi = RecordingUiState.Processing
             )
         }
 
@@ -77,13 +78,13 @@ class HomeViewModel(
                 val recordingDetails = recording.toRecordingDetails()
                 _state.update {
                     it.copy(
-                        recordingUi = RecordingUiModel.Completed(recordingDetails)
+                        recordingUi = RecordingUiState.Completed(recordingDetails)
                     )
                 }
                 sendEvent(HomeEvent.RecordingCompleted(recordingDetails))
             }
             .onFailure { error ->
-                _state.update { it.copy(recordingUi = RecordingUiModel.Idle) }
+                _state.update { it.copy(recordingUi = RecordingUiState.Idle) }
                 sendEvent(
                     HomeEvent.ShowError(
                         error.message

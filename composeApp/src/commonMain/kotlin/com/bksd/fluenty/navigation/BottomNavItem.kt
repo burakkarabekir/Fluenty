@@ -21,9 +21,5 @@ val TOP_LEVEL_DESTINATIONS: Map<NavKey, BottomNavItem> = mapOf(
     Route.Main.Journal to BottomNavItem(
         icon = Icons.Outlined.Book,
         title = "Journal"
-    ),
-    Route.Main.Favorites to BottomNavItem(
-        icon = Icons.Outlined.Favorite,
-        title = "Favorites"
-    ),
+    )
 )
