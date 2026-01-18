@@ -30,12 +30,16 @@ dependencyResolutionManagement {
 }
 
 include(":composeApp")
+
 include(":core:presentation")
 include(":core:domain")
 include(":core:design_system")
 include(":core:data")
-include(":core:database")
 
 include(":feature:speaking:data")
 include(":feature:speaking:domain")
 include(":feature:speaking:presentation")
+
+include(":feature:journal:data")
+include(":feature:journal:domain")
+include(":feature:journal:presentation")
