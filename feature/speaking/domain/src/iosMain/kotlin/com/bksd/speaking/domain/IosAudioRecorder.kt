@@ -3,6 +3,7 @@
 package com.bksd.speaking.domain
 
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -115,7 +116,8 @@ internal class IosAudioRecorder : AudioRecorder {
 
         AudioRecording(
             filePath = url.path ?: "",
-            duration = duration
+            duration = duration,
+            amplitudes = amplitudes.toList()
         )
     }
 
@@ -161,7 +163,7 @@ internal class IosAudioRecorder : AudioRecorder {
         val durationSeconds = ((currentTimestamp - startTimestamp) / 1000).toInt()
         return RecordingData(
             durationSeconds = durationSeconds,
-            amplitudes = amplitudes.toList()
+            amplitudes = amplitudes.toPersistentList()
         )
     }
 

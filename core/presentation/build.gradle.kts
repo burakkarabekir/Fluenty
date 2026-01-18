@@ -3,6 +3,12 @@ plugins {
 }
 
 kotlin {
+    androidLibrary {
+        namespace = "com.bksd.core.presentation"
+        compileSdk = 36
+        minSdk = 26
+        androidResources.enable = true
+    }
     sourceSets {
         commonMain {
             dependencies {

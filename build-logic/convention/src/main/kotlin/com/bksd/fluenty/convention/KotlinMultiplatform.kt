@@ -1,16 +1,11 @@
 package com.bksd.fluenty.convention
 
-import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 internal fun Project.configureKotlinMultiplatform() {
-    extensions.configure<LibraryExtension> {
-        namespace = this@configureKotlinMultiplatform.pathToPackageName()
-    }
-
-    configureAndroidTarget()
+    configureAndroidLibraryTarget()
 
     extensions.configure<KotlinMultiplatformExtension> {
         listOf(
@@ -22,6 +17,8 @@ internal fun Project.configureKotlinMultiplatform() {
                 baseName = this@configureKotlinMultiplatform.pathToFrameworkName()
             }
         }
+
+        applyHierarchyTemplate()
 
         compilerOptions {
             freeCompilerArgs.add("-Xexpect-actual-classes")

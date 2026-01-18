@@ -10,6 +10,7 @@ class AndroidApplicationComposeConventionPlugin : Plugin<Project> {
             with(pluginManager) {
                 apply("com.bksd.convention.android.application")
                 apply("org.jetbrains.kotlin.plugin.compose")
+                apply("org.jetbrains.compose") //
             }
 
             val extension = extensions.getByType<ApplicationExtension>()

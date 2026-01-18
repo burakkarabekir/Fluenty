@@ -1,7 +1,7 @@
 [versions]
 # ==================== SDK Versions ====================
 android-compileSdk = "36"
-android-minSdk = "24"
+android-minSdk = "26"
 android-targetSdk = "36"
 applicationId = "com.bksd.fluenty"
 versionCode = "1"
@@ -9,15 +9,15 @@ versionName = "1.0"
 
 
 # ==================== Build Tools ====================
-agp = "8.13.2"
-androidTools = "31.13.2"
+agp = "9.0.0"
+androidTools = "32.0.0"
 kotlin = "2.3.0"
-ksp = "2.2.21-2.0.4"
+ksp = "2.3.2"
 buildkonfig = "0.17.1"
 androidDesugarJdkLibs = "2.1.5"
 
 # ==================== Compose ====================
-composeBom = "2025.12.01"
+composeBom = "2026.01.00"
 compose-multiplatform = "1.11.0-alpha01"
 compose-icons = "1.7.3"
 

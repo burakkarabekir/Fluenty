@@ -4,6 +4,11 @@ plugins {
 }
 
 kotlin {
+    androidLibrary {
+        namespace = "com.bksd.speaking.data"
+        compileSdk = 36
+        minSdk = 26
+    }
     sourceSets {
         commonMain {
             dependencies {

@@ -13,4 +13,5 @@ plugins {
     alias(libs.plugins.room) apply false
     alias(libs.plugins.compose.stability.analyzer) apply false
     alias(libs.plugins.kotzilla) apply false
+    alias(libs.plugins.kotlin.android) apply false
 }

@@ -4,12 +4,16 @@ plugins {
 }
 
 kotlin {
+    androidLibrary {
+        namespace = "com.bksd.fluenty.shared"
+        compileSdk = 36
+        minSdk = 26
+        androidResources.enable = true
+    }
     sourceSets {
         androidMain.dependencies {
             implementation(libs.ui.tooling.preview)
             implementation(libs.androidx.activity.compose)
-            implementation(libs.androidx.splashscreen)
-            implementation(libs.bundles.koin.android)
         }
         commonMain.dependencies {
             implementation(projects.core.data)
@@ -32,6 +36,7 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.jetbrains.kotlinx.collections.immutable)
             implementation(libs.kotzilla.sdk.compose)
+            implementation(libs.components.resources)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
