@@ -4,9 +4,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -20,6 +26,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.component.divider.FluentyDivider
 import com.bksd.core.design_system.theme.FluentyTheme
+import fluenty.core.design_system.generated.resources.Res
+import fluenty.core.design_system.generated.resources.navigate_back
+import org.jetbrains.compose.resources.stringResource
 
 sealed class AppBarStyle {
     data object Root : AppBarStyle()
@@ -46,11 +55,9 @@ fun FluentyTopBar(
         modifier = modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surface,
     ) {
-        Column {
             Row(
                 modifier = Modifier
-                    .height(56.dp)
-                    .padding(horizontal = 16.dp),
+                    .height(56.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -74,6 +81,7 @@ fun FluentyTopBar(
                         modifier = Modifier
                             .weight(1f)
                     )
+                    Spacer(modifier = Modifier.width(24.dp))
                 } else {
                     titleContent?.invoke()
                 }
@@ -87,7 +95,6 @@ fun FluentyTopBar(
                 }
             }
             if(showDivider) FluentyDivider()
-        }
     }
 }
 
@@ -110,6 +117,27 @@ private fun PreviewWithBack() {
         FluentyTopBar(
             title = "News List",
             style = AppBarStyle.Child
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun PreviewWithChildBack() {
+    FluentyTheme {
+        FluentyTopBar(
+            title = "News List",
+            style = AppBarStyle.Child,
+            navigationIcon = {
+                IconButton(
+                    onClick = {}
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                        contentDescription = stringResource(Res.string.navigate_back)
+                    )
+                }
+            }
         )
     }
 }
