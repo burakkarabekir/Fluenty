@@ -14,6 +14,7 @@ kotlin {
                 implementation(libs.kotlin.stdlib)
                 implementation(libs.coil.compose)
                 implementation(libs.coil.network.ktor)
+                implementation(libs.jetbrains.kotlinx.collections.immutable)
 
                 implementation(libs.components.resources)
                 implementation(libs.ui.tooling.preview)
