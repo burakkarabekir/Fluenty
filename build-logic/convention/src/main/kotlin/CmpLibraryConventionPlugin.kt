@@ -20,6 +20,8 @@ class CmpLibraryConventionPlugin : Plugin<Project> {
                 "commonMainImplementation"(
                     libs.findLibrary("jetbrains-compose-material-icons-core").get()
                 )
+                "androidRuntimeClasspath"(libs.findLibrary("androidx-compose-ui-tooling").get())
+                "androidRuntimeClasspath"(libs.findLibrary("androidx-compose-ui-tooling-preview").get())
             }
         }
     }
