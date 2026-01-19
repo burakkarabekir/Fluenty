@@ -1,5 +1,6 @@
 package com.bksd.fluenty.navigation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -13,9 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.bksd.fluenty.navigation.route.Route
+import com.bksd.fluenty.navigation.route.Route.Auth.Login.shouldShowBottomBar
 import com.bksd.fluenty.screens.home.HomeRoot
 import com.bksd.journal.presentation.create.CreateJournalRoot
 import com.bksd.journal.presentation.list.JournalRoot
+import kotlinx.collections.immutable.toImmutableSet
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 
@@ -25,7 +28,7 @@ fun NavigationRoot(
 ) {
     val navigationState = rememberNavigationState(
         startRoute = Route.Main.Home,
-        topLevelRoutes = TOP_LEVEL_DESTINATIONS.keys
+        topLevelRoutes = TOP_LEVEL_DESTINATIONS.keys.toImmutableSet()
     )
 
     val navigator = koinInject<Navigator> { parametersOf(navigationState) }
@@ -33,12 +36,18 @@ fun NavigationRoot(
     Scaffold(
         modifier = modifier,
         bottomBar = {
-            AppNavigationBar(
-                selectedKey = navigationState.topLevelRoute,
-                onSelectKey = {
-                    navigator.navigate(it)
-                }
-            )
+            AnimatedVisibility(
+                visible = navigationState.currentRoute.shouldShowBottomBar(),
+                enter = fadeIn(),
+                exit = fadeOut()
+            ) {
+                AppNavigationBar(
+                    selectedKey = navigationState.topLevelRoute,
+                    onSelectKey = {
+                        navigator.navigate(it)
+                    }
+                )
+            }
         }
     ) { innerPadding ->
         NavDisplay(

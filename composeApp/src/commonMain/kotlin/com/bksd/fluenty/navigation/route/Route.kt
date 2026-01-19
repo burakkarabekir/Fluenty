@@ -36,4 +36,11 @@ sealed interface Route : NavKey {
 
     @Serializable
     data class CreateJournal(val recordingDetails: RecordingDetails) : Route
+
+    fun NavKey.shouldShowBottomBar(): Boolean =
+        when (this) {
+            Main.Home,
+            Main.Journal-> true
+            else -> false
+        }
 }

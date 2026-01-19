@@ -2,6 +2,8 @@ package com.bksd.fluenty.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,31 +21,48 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.savedstate.compose.serialization.serializers.MutableStateSerializer
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.bksd.fluenty.navigation.route.Route
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.serialization.PolymorphicSerializer
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
-class NavigationState(
+@Stable
+class NavigationState internal constructor(
     val startRoute: NavKey,
-    topLevelRoute: MutableState<NavKey>,
-    val backStacks: Map<NavKey, NavBackStack<NavKey>>,
+    private val topLevelRouteState: MutableState<NavKey>,
+    private val backStacksMap: ImmutableMap<NavKey, NavBackStack<NavKey>>,
 ) {
-    var topLevelRoute by topLevelRoute
+    var topLevelRoute: NavKey by topLevelRouteState
 
-    val stacksInUse: List<NavKey>
-        get() = if (topLevelRoute == startRoute) {
-            listOf(startRoute)
+    val stacksInUse: List<NavKey> by derivedStateOf {
+        if (topLevelRoute == startRoute) listOf(startRoute)
+        else listOf(startRoute, topLevelRoute)
+    }
+
+    val currentRoute: NavKey by derivedStateOf {
+        val activeKey = if (topLevelRoute in backStacksMap) {
+            topLevelRoute
         } else {
-            listOf(startRoute, topLevelRoute)
+            startRoute
         }
+
+        backStacksMap[activeKey]
+            ?.lastOrNull()
+            ?: startRoute
+        }
+
+    val backStacks: ImmutableMap<NavKey, NavBackStack<NavKey>>
+        get() = backStacksMap
 }
 
 @Composable
 fun rememberNavigationState(
     startRoute: NavKey,
-    topLevelRoutes: Set<NavKey>,
+    topLevelRoutes: ImmutableSet<NavKey>,
 ): NavigationState {
-    val topLevelRoute = rememberSerializable(
+    val topLevelRouteState = rememberSerializable(
         startRoute,
         topLevelRoutes,
         configuration = serializersConfig,
@@ -51,19 +70,19 @@ fun rememberNavigationState(
     ) {
         mutableStateOf(startRoute)
     }
-
-    val backStacks = topLevelRoutes.associateWith { key ->
+    val orderedRoutes = remember(topLevelRoutes) { topLevelRoutes.toList() }
+    val backStacks = orderedRoutes.associateWith { key ->
         rememberNavBackStack(
             configuration = serializersConfig,
             key
         )
-    }
+    }.toImmutableMap()
 
     return remember(startRoute, topLevelRoutes) {
         NavigationState(
             startRoute = startRoute,
-            topLevelRoute = topLevelRoute,
-            backStacks = backStacks
+            topLevelRouteState = topLevelRouteState,
+            backStacksMap = backStacks
         )
     }
 }
@@ -74,6 +93,7 @@ val serializersConfig = SavedStateConfiguration {
             subclass(Route.Main.Home::class, Route.Main.Home.serializer())
             subclass(Route.Main.Journal::class, Route.Main.Journal.serializer())
             subclass(Route.Main.Favorites::class, Route.Main.Favorites.serializer())
+            subclass(Route.CreateJournal::class, Route.CreateJournal.serializer())
         }
     }
 }
@@ -82,11 +102,10 @@ val serializersConfig = SavedStateConfiguration {
 fun NavigationState.toEntries(
     entryProvider: (NavKey) -> NavEntry<NavKey>,
 ): SnapshotStateList<NavEntry<NavKey>> {
-    val decoratedEntries = backStacks.mapValues { (_, stack) ->
-        val decorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
-            rememberViewModelStoreNavEntryDecorator()
-        )
+    val saveableDecorator = rememberSaveableStateHolderNavEntryDecorator<NavKey>()
+    val viewModelDecorator = rememberViewModelStoreNavEntryDecorator<NavKey>()
+    val decorators = listOf(saveableDecorator, viewModelDecorator)
+    val decoratedEntriesByStack = backStacks.mapValues { (_, stack) ->
         rememberDecoratedNavEntries(
             backStack = stack,
             entryDecorators = decorators,
@@ -95,6 +114,6 @@ fun NavigationState.toEntries(
     }
 
     return stacksInUse
-        .flatMap { decoratedEntries[it] ?: run { emptyList() } }
+        .flatMap { decoratedEntriesByStack[it].orEmpty() }
         .toMutableStateList()
 }
