@@ -17,10 +17,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
+import com.bksd.core.design_system.Res
+import com.bksd.core.design_system.show_less
+import com.bksd.core.design_system.show_more
 import com.bksd.core.design_system.theme.FluentyTheme
-import fluenty.core.design_system.generated.resources.Res
-import fluenty.core.design_system.generated.resources.show_less
-import fluenty.core.design_system.generated.resources.show_more
 import org.jetbrains.compose.resources.stringResource
 
 

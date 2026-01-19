@@ -25,10 +25,11 @@ kotlin {
                 implementation(libs.moko.permissions)
                 implementation(libs.moko.permissions.compose)
                 implementation(libs.moko.permissions.microphone)
-
-                implementation(libs.components.resources)
-                implementation(libs.ui.tooling.preview)
             }
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.bksd.core.presentation"
 }

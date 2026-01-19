@@ -23,11 +23,9 @@ import com.bksd.core.design_system.component.HashtagChip
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.design_system.util.defaultShadow
 import com.bksd.journal.domain.model.TrackSizeInfo
-import com.bksd.journal.presentation.component.AudioPlaybackBar
 import com.bksd.journal.presentation.list.model.JournalItemUi
 import com.bksd.journal.presentation.list.preview.PreviewModels
 import com.bksd.journal.presentation.model.MoodUi
-import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.time.ExperimentalTime
 

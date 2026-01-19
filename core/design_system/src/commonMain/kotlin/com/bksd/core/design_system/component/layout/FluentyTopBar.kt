@@ -1,6 +1,5 @@
 package com.bksd.core.design_system.component.layout
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.Icon
@@ -25,10 +23,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.bksd.core.design_system.Res
 import com.bksd.core.design_system.component.divider.FluentyDivider
+import com.bksd.core.design_system.navigate_back
 import com.bksd.core.design_system.theme.FluentyTheme
-import fluenty.core.design_system.generated.resources.Res
-import fluenty.core.design_system.generated.resources.navigate_back
 import org.jetbrains.compose.resources.stringResource
 
 sealed class AppBarStyle {

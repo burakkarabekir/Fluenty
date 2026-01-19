@@ -12,12 +12,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.bksd.core.design_system.Res
+import com.bksd.core.design_system.confused_and_happy_mood_faces
+import com.bksd.core.design_system.desc_entry_empty
+import com.bksd.core.design_system.moods
 import com.bksd.core.design_system.theme.FluentyTheme
-import fluenty.core.design_system.generated.resources.Res
-import fluenty.core.design_system.generated.resources.confused_and_happy_mood_faces
-import fluenty.core.design_system.generated.resources.desc_entry_empty
-import fluenty.core.design_system.generated.resources.moods
-import fluenty.core.design_system.generated.resources.title_list_empty
+import com.bksd.core.design_system.title_list_empty
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 

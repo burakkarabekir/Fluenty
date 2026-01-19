@@ -24,13 +24,13 @@ import com.bksd.core.presentation.permission.PermissionState
 import com.bksd.core.presentation.permission.rememberPermissionController
 import com.bksd.core.presentation.util.ObserveAsEvents
 import com.bksd.core.presentation.util.UiText
-import com.bksd.fluenty.screens.home.component.DailyTopicCard
+import com.bksd.fluenty.Res
+import com.bksd.fluenty.microphone_permission_denied
+import com.bksd.fluenty.permission_open_settings
 import com.bksd.fluenty.screens.home.component.GreetingHeader
+import com.bksd.speaking.presentation.component.DailyTopicCard
 import com.bksd.speaking.presentation.component.SpeakingCard
 import com.bksd.speaking.presentation.component.model.RecordingUiState
-import fluenty.composeapp.generated.resources.Res
-import fluenty.composeapp.generated.resources.microphone_permission_denied
-import fluenty.composeapp.generated.resources.permission_open_settings
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch

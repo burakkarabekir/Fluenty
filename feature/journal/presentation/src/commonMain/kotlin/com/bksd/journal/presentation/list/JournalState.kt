@@ -1,11 +1,11 @@
 package com.bksd.journal.presentation.list
 
 import com.bksd.core.presentation.util.UiText
+import com.bksd.journal.presentation.Res
+import com.bksd.journal.presentation.all_topics
 import com.bksd.journal.presentation.list.component.timeline.model.JournalDaySection
 import com.bksd.journal.presentation.list.model.JournalItemUi
 import com.bksd.speaking.domain.RecordingState
-import fluenty.feature.journal.presentation.generated.resources.Res
-import fluenty.feature.journal.presentation.generated.resources.all_topics
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlin.time.Duration

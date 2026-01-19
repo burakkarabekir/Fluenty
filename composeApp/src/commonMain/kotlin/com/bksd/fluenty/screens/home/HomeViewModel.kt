@@ -3,13 +3,13 @@ package com.bksd.fluenty.screens.home
 import androidx.lifecycle.viewModelScope
 import com.bksd.core.presentation.util.BaseViewModel
 import com.bksd.core.presentation.util.UiText
+import com.bksd.fluenty.Res
+import com.bksd.fluenty.error_couldnt_save_file
+import com.bksd.fluenty.error_recording_stop
 import com.bksd.fluenty.screens.home.mapper.toRecordingDetails
 import com.bksd.fluenty.screens.home.mapper.toUiState
 import com.bksd.speaking.domain.AudioRecorder
 import com.bksd.speaking.presentation.component.model.RecordingUiState
-import fluenty.composeapp.generated.resources.Res
-import fluenty.composeapp.generated.resources.error_couldnt_save_file
-import fluenty.composeapp.generated.resources.error_recording_stop
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.onStart

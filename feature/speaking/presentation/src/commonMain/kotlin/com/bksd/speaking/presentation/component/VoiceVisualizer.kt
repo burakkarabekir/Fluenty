@@ -1,11 +1,5 @@
 package com.bksd.speaking.presentation.component
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -59,7 +53,7 @@ fun VoiceVisualizer(
     val activeVoiceLevelColor = MaterialTheme.colorScheme.primary
 
     // Animation for idle state
-    val idleAnimationProgress = if (!isRecording) {
+    val idleAnimationProgress = /*if (!isRecording) {
         val transition = rememberInfiniteTransition(label = "voiceLevelAnimation")
         transition.animateFloat(
             initialValue = 0f,
@@ -70,7 +64,7 @@ fun VoiceVisualizer(
             ),
             label = "idleVoiceLevels"
         ).value
-    } else 0f
+    } else*/ 0f
 
     Canvas(modifier = modifier) {
         val totalBarWidth = dimensions.barWidth + dimensions.spacing

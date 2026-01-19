@@ -29,8 +29,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import fluenty.feature.speaking.presentation.generated.resources.Res
-import fluenty.feature.speaking.presentation.generated.resources.ic_mic
+import com.bksd.speaking.presentation.Res
+import com.bksd.speaking.presentation.ic_mic
 import org.jetbrains.compose.resources.vectorResource
 
 private object RecordButtonDefaults {

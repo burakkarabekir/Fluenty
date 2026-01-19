@@ -23,9 +23,7 @@ kotlin {
                 implementation(libs.jetbrains.compose.backhandler)
                 implementation(libs.kotlinx.datetime)
                 implementation(libs.jetbrains.kotlinx.collections.immutable)
-
-                implementation(libs.components.resources)
-                implementation(libs.ui.tooling.preview)
+                implementation(libs.coil.compose)
             }
         }
 
@@ -39,5 +37,8 @@ kotlin {
             }
         }
     }
+}
 
+compose.resources {
+    packageOfResClass = "com.bksd.speaking.presentation"
 }

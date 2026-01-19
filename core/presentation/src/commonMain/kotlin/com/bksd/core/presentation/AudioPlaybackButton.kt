@@ -11,17 +11,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import com.bksd.core.design_system.paused
+import com.bksd.core.design_system.playing
+import com.bksd.core.design_system.stopped
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.design_system.util.defaultShadow
 import com.bksd.core.presentation.model.PlaybackState
-import fluenty.core.design_system.generated.resources.Res as DesignSystemR
-import fluenty.core.presentation.generated.resources.Res
-import fluenty.core.design_system.generated.resources.paused
-import fluenty.core.design_system.generated.resources.playing
-import fluenty.core.design_system.generated.resources.stopped
-import fluenty.core.presentation.generated.resources.ic_pause
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
+import com.bksd.core.design_system.Res as DesignSystemR
 
 @Composable
 fun AudioPlaybackButton(

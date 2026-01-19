@@ -15,6 +15,8 @@
     <string name="add_description">Add Description…</string>
     <string name="discard_recording">Discard recording?</string>
     <string name="this_cannot_be_undone">This can\'t be undone.</string>
+    <string name="topic">Topic</string>
+    <string name="remove_topic">Remove topic %s</string>
 
     <string name="stressed">Stressed</string>
     <string name="sad">Sad</string>

@@ -112,6 +112,8 @@ jetbrains-compose-material-icons-extended = { module = "org.jetbrains.compose.ma
 jetbrains-compose-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "compose-multiplatform" }
 jetbrains-compose-navigation = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "jetbrains-navigation" }
 jetbrains-compose-viewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "jetbrains-lifecycle" }
+jetbrains-compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
+jetbrains-compose-ui-tooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-multiplatform" }
 
 # ==================== JetBrains Lifecycle ====================
 jetbrains-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle-runtime-compose" }
@@ -194,7 +196,6 @@ androidx-core = { group = "androidx.test", name = "core", version.ref = "core" }
 # Coil
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil-network" }
-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }
 
 [plugins]
 # ==================== Convention Plugins ====================
@@ -215,7 +216,6 @@ android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.
 
 # ==================== Kotlin Plugins ====================
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 # ==================== Compose Plugins ====================
@@ -234,16 +234,11 @@ kotzilla = { id = "io.kotzilla.kotzilla-plugin", version.ref = "kotzilla" }
 [bundles]
 # ==================== Compose (AndroidX) ====================
 compose = [
-    "jetbrains-compose-runtime",
-    "jetbrains-compose-ui",
-    "jetbrains-compose-foundation",
     "jetbrains-compose-material3",
     "jetbrains-compose-material-icons-core",
     "jetbrains-compose-material-icons-extended",
     "jetbrains-compose-backhandler",
     "jetbrains-compose-viewmodel",
-    "components-resources",
-    "ui-tooling-preview"
 ]
 
 # ==================== Lifecycle ====================

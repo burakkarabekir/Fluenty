@@ -12,8 +12,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.bksd.core.design_system.theme.FluentyTheme
-import fluenty.composeapp.generated.resources.Res
-import fluenty.composeapp.generated.resources.home_greeting
+import com.bksd.fluenty.Res
+import com.bksd.fluenty.home_greeting
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

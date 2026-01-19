@@ -6,13 +6,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import fluenty.core.design_system.generated.resources.Res
-import fluenty.core.design_system.generated.resources.Urbanist_Bold
-import fluenty.core.design_system.generated.resources.Urbanist_ExtraBold
-import fluenty.core.design_system.generated.resources.Urbanist_Light
-import fluenty.core.design_system.generated.resources.Urbanist_Medium
-import fluenty.core.design_system.generated.resources.Urbanist_Regular
-import fluenty.core.design_system.generated.resources.Urbanist_SemiBold
+import com.bksd.core.design_system.Res
+import com.bksd.core.design_system.Urbanist_Bold
+import com.bksd.core.design_system.Urbanist_ExtraBold
+import com.bksd.core.design_system.Urbanist_Light
+import com.bksd.core.design_system.Urbanist_Medium
+import com.bksd.core.design_system.Urbanist_Regular
+import com.bksd.core.design_system.Urbanist_SemiBold
 import org.jetbrains.compose.resources.Font
 
 val Urbanist

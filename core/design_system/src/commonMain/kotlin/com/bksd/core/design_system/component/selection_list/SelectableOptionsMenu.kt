@@ -30,11 +30,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import com.bksd.campusechojournal.core.presentation.design_system.selection_list.SelectableOptionExtras
+import com.bksd.core.design_system.Res
 import com.bksd.core.design_system.component.selection_list.Selectable.Companion.asUnselectedItems
+import com.bksd.core.design_system.create_entry
+import com.bksd.core.design_system.hashtag
 import com.bksd.core.design_system.theme.FluentyTheme
-import fluenty.core.design_system.generated.resources.Res
-import fluenty.core.design_system.generated.resources.create_entry
-import fluenty.core.design_system.generated.resources.hashtag
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.stringResource

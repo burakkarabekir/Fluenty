@@ -24,7 +24,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.ExperimentalTime
 
@@ -267,7 +266,8 @@ class CreateJournalViewModel(
     private fun onMoodClick(mood: MoodUi) {
         _state.update {
             it.copy(
-                selectedMood = mood
+                selectedMood = mood,
+                showMoodSelector = false
             )
         }
     }

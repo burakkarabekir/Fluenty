@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -31,10 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.bksd.core.design_system.component.HashtagChip
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.design_system.theme.extended
-import com.bksd.core.presentation.model.PlaybackState
-import com.bksd.journal.domain.model.TrackSizeInfo
-import com.bksd.journal.presentation.component.AudioPlaybackBar
-import com.bksd.journal.presentation.component.AudioPlaybackInline
+import com.bksd.journal.presentation.component.audio.AudioPlaybackInline
 import com.bksd.journal.presentation.list.component.timeline.model.ArrowDirection
 import com.bksd.journal.presentation.list.model.JournalItemUi
 import com.bksd.journal.presentation.list.model.RecordingUi

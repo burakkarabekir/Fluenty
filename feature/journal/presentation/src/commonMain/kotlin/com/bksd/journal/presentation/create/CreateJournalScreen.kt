@@ -57,18 +57,19 @@ import com.bksd.core.design_system.theme.secondary70
 import com.bksd.core.design_system.theme.secondary95
 import com.bksd.core.domain.model.RecordingDetails
 import com.bksd.core.presentation.util.ObserveAsEvents
-import com.bksd.journal.presentation.component.AudioPlaybackBar
-import fluenty.feature.journal.presentation.generated.resources.Res
-import fluenty.feature.journal.presentation.generated.resources.add_description
-import fluenty.feature.journal.presentation.generated.resources.add_mood
-import fluenty.feature.journal.presentation.generated.resources.add_title
-import fluenty.feature.journal.presentation.generated.resources.cancel
-import fluenty.feature.journal.presentation.generated.resources.discard
-import fluenty.feature.journal.presentation.generated.resources.discard_recording
-import fluenty.feature.journal.presentation.generated.resources.journal
-import fluenty.feature.journal.presentation.generated.resources.navigate_back
-import fluenty.feature.journal.presentation.generated.resources.save
-import fluenty.feature.journal.presentation.generated.resources.this_cannot_be_undone
+import com.bksd.journal.presentation.Res
+import com.bksd.journal.presentation.add_description
+import com.bksd.journal.presentation.add_mood
+import com.bksd.journal.presentation.add_title
+import com.bksd.journal.presentation.cancel
+import com.bksd.journal.presentation.component.SelectMoodSheet
+import com.bksd.journal.presentation.component.audio.AudioPlaybackBar
+import com.bksd.journal.presentation.discard
+import com.bksd.journal.presentation.discard_recording
+import com.bksd.journal.presentation.journal
+import com.bksd.journal.presentation.navigate_back
+import com.bksd.journal.presentation.save
+import com.bksd.journal.presentation.this_cannot_be_undone
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.jetbrains.compose.resources.stringResource
@@ -125,7 +126,6 @@ fun CreateJournalScreen(
     onConfirmLeave: () -> Unit,
     snackbarHostState: SnackbarHostState,
 ) {
-
     BackHandler(
         enabled = !state.showConfirmLeaveDialog
     ) {
@@ -328,7 +328,7 @@ fun CreateJournalScreen(
                 }
             }
 
-            /* if(state.showMoodSelector) {
+            if (state.showMoodSelector) {
                  SelectMoodSheet(
                      selectedMood = state.selectedMood,
                      onMoodClick = {
@@ -336,12 +336,9 @@ fun CreateJournalScreen(
                      },
                      onDismiss = {
                          onAction(CreateJournalAction.OnDismissMoodSelector)
-                     },
-                     onConfirmClick = {
-                         onAction(CreateJournalAction.OnConfirmMood)
                      }
                  )
-             }*/
+            }
 
             if (state.showConfirmLeaveDialog) {
                 AlertDialog(
@@ -388,7 +385,7 @@ fun CreateJournalScreen(
 private fun Preview() {
     FluentyTheme {
         CreateJournalScreen(
-            state = CreateJournalState(),
+            state = CreateJournalState(showMoodSelector = false),
             onAction = {},
             onConfirmLeave = {},
             snackbarHostState = remember { SnackbarHostState() }

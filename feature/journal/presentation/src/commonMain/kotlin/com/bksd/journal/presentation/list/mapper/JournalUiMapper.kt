@@ -2,27 +2,25 @@
 
 package com.bksd.journal.presentation.list.mapper
 
+import com.bksd.core.design_system.today
+import com.bksd.core.design_system.yesterday
 import com.bksd.core.presentation.util.UiText
 import com.bksd.journal.domain.model.Journal
 import com.bksd.journal.domain.model.Mood
 import com.bksd.journal.presentation.list.model.JournalItemUi
 import com.bksd.journal.presentation.list.model.RecordingUi
 import com.bksd.journal.presentation.model.MoodUi
-import fluenty.core.design_system.generated.resources.Res
-import fluenty.core.design_system.generated.resources.today
-import fluenty.core.design_system.generated.resources.yesterday
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
-import kotlin.collections.emptyList
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.ExperimentalTime
+import com.bksd.core.design_system.Res as DesignSystemR
 
 /**
  * Groups a list of journals by date and creates a map with UiText labels.
@@ -56,8 +54,8 @@ private fun LocalDate.toDateLabel(
     today: LocalDate,
     yesterday: LocalDate
 ): UiText = when (this) {
-    today -> UiText.Resource(Res.string.today)
-    yesterday -> UiText.Resource(Res.string.yesterday)
+    today -> UiText.Resource(DesignSystemR.string.today)
+    yesterday -> UiText.Resource(DesignSystemR.string.yesterday)
     else -> UiText.Dynamic(
         "${
             month.name.lowercase().replaceFirstChar { it.uppercase() }

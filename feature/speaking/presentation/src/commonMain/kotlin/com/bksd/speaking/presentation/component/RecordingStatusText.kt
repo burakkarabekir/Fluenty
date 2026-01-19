@@ -7,12 +7,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.bksd.core.design_system.theme.FluentyTheme
 import com.bksd.core.presentation.util.UiText
 import com.bksd.core.presentation.util.formatMMSS
+import com.bksd.speaking.presentation.Res
 import com.bksd.speaking.presentation.component.model.RecordingUiState
-import fluenty.feature.speaking.presentation.generated.resources.Res
-import fluenty.feature.speaking.presentation.generated.resources.recording_completed
-import fluenty.feature.speaking.presentation.generated.resources.recording_idle_prompt
-import fluenty.feature.speaking.presentation.generated.resources.recording_in_progress
-import fluenty.feature.speaking.presentation.generated.resources.recording_processing
+import com.bksd.speaking.presentation.recording_completed
+import com.bksd.speaking.presentation.recording_idle_prompt
+import com.bksd.speaking.presentation.recording_in_progress
+import com.bksd.speaking.presentation.recording_processing
 import kotlin.time.Duration
 
 @Composable
