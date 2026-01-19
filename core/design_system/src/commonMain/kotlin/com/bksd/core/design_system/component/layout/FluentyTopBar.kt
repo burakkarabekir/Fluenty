@@ -1,7 +1,7 @@
 package com.bksd.core.design_system.component.layout
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.Icon
@@ -57,7 +58,15 @@ fun FluentyTopBar(
     ) {
             Row(
                 modifier = Modifier
-                    .height(56.dp),
+                    .height(56.dp)
+                    .then(
+                        if (titleTextAlign == TextAlign.Start) {
+                            Modifier
+                                .padding(horizontal = 16.dp)
+                        } else {
+                            Modifier
+                        }
+                    ),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -81,7 +90,9 @@ fun FluentyTopBar(
                         modifier = Modifier
                             .weight(1f)
                     )
-                    Spacer(modifier = Modifier.width(24.dp))
+                    if (titleTextAlign == TextAlign.Center) {
+                        Spacer(modifier = Modifier.width(32.dp))
+                    }
                 } else {
                     titleContent?.invoke()
                 }
