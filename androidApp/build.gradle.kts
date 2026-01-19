@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.convention.android.application.compose)
-    alias(libs.plugins.kotlin.android)
 }
 
 dependencies {

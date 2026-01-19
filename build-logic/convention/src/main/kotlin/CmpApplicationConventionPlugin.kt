@@ -21,7 +21,19 @@ class CmpApplicationConventionPlugin : Plugin<Project> {
             configureIosTargets()
 
             dependencies {
-                "androidMainImplementation"(libs.findLibrary("androidx-compose-ui-tooling").get())
+                "commonMainImplementation"(libs.findLibrary("jetbrains-compose-runtime").get())
+                "commonMainImplementation"(libs.findLibrary("jetbrains-compose-foundation").get())
+                "commonMainImplementation"(libs.findLibrary("jetbrains-compose-material3").get())
+                "commonMainImplementation"(libs.findLibrary("jetbrains-compose-ui").get())
+
+                // CMP 1.10.0+: Resources and preview tooling are now separate modules
+                "commonMainImplementation"(libs.findLibrary("components-resources").get())
+                "commonMainImplementation"(
+                    libs.findLibrary("jetbrains-compose-ui-tooling-preview").get()
+                )
+
+                // Single-variant model: use androidMainImplementation instead of debugImplementation
+                "androidMainImplementation"(libs.findLibrary("jetbrains-compose-ui-tooling").get())
             }
         }
     }
